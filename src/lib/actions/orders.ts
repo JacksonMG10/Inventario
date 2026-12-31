@@ -26,24 +26,36 @@ export async function insertOrder(
   ) as string;
   const itemsJSON = formData.get("items") as string;
 
-  let items: OrderItem[];
+  let rpcItems: {
+    product_id: number;
+    product_name: string;
+    quantity: number;
+    cost_per_item: number;
+  }[];
+
   try {
-    const parsed = JSON.parse(itemsJSON);
-    if (!Array.isArray(parsed)) {
-      return { success: false, message: "Los ítems de la orden son inválidos." };
+    const parsedItems = JSON.parse(itemsJSON);
+    if (!Array.isArray(parsedItems)) {
+      return {
+        success: false,
+        message: "Los ítems de la orden son inválidos.",
+      };
     }
-    items = parsed.map((item: OrderItemState & { product_name?: string }) => ({
-      product_id: Number.parseInt(item.product_id, 10),
-      product_name: item.product_name ?? "",
-      quantity: Number.parseInt(item.quantity, 10),
-      cost_per_item: Number.parseFloat(item.cost_per_item),
-    }));
+
+    rpcItems = parsedItems.map(
+      (item: OrderItemState & { product_name?: string }) => ({
+        product_id: Number.parseInt(String(item.product_id), 10),
+        product_name: item.product_name ?? "",
+        quantity: Number.parseInt(String(item.quantity), 10),
+        cost_per_item: Number.parseFloat(String(item.cost_per_item)),
+      })
+    );
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err: unknown) {
     return { success: false, message: "Los ítems de la orden son inválidos." };
   }
 
-  const total_cost = items.reduce(
+  const total_cost = rpcItems.reduce(
     (acc, item) => acc + item.quantity * item.cost_per_item,
     0
   );
@@ -56,7 +68,7 @@ export async function insertOrder(
       p_expected_delivery_date: expected_delivery_date || null,
       p_total_cost: total_cost,
       p_user_id: user.id,
-      p_items: items,
+      p_items: rpcItems as unknown as OrderItem[],
     }
   );
 
