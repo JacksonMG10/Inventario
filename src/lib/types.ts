@@ -169,6 +169,16 @@ export type OrderItem = {
 };
 
 /**
+ * Payload item shape expected by the `create_new_purchase_order` Supabase RPC.
+ */
+export type OrderRpcItem = {
+  product_id: number;
+  product_name: string;
+  quantity: number;
+  cost_per_item: number;
+};
+
+/**
  * Statistical data related to purchase orders.
  */
 export type OrderStatsData = {
