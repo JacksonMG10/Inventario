@@ -14,7 +14,7 @@ export default function SuppliersPage() {
     <div className="flex flex-col gap-3">
       <div className="bg-white shadow-md p-4 rounded-md">
         <div className="flex flex-row justify-between items-center gap-3">
-          <h1 className="text-lg pb-2 tracking-wide">Suppliers</h1>
+          <h1 className="text-lg pb-2 tracking-wide">Proveedores</h1>
           <div className="flex flex-row gap-4 tracking-wide">
             <AddSupplier onOrderChange={triggerRefresh} />
           </div>
