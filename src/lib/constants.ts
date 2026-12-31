@@ -70,18 +70,18 @@ export const PAYMENT_METHODS = [
   { label: "Nequi", value: "Nequi" },
   { label: "Daviplata", value: "Daviplata" },
   { label: "Tarjeta", value: "Card" },
-];
+] as const;
 
 export const PAYMENT_STATUSES = [
   { label: "Pagado", value: "Paid" },
   { label: "Fiado / Pendiente", value: "Debt" },
-];
+] as const;
 
 export const ORDER_STATUSES = [
   { label: "Pendiente", value: "Pending" },
   { label: "Enviado", value: "Shipped" },
   { label: "Completado", value: "Completed" },
-];
+] as const;
 
 export const PRODUCT_CATEGORIES = [
   { label: "Electrónica", value: "electronics" },
@@ -89,4 +89,9 @@ export const PRODUCT_CATEGORIES = [
   { label: "Hogar y muebles", value: "home" },
   { label: "Belleza y salud", value: "beauty" },
   { label: "Deportes y aire libre", value: "sports" },
-];
+] as const;
+
+export type PaymentMethodValue = (typeof PAYMENT_METHODS)[number]["value"];
+export type PaymentStatusValue = (typeof PAYMENT_STATUSES)[number]["value"];
+export type OrderStatusValue = (typeof ORDER_STATUSES)[number]["value"];
+export type ProductCategoryValue = (typeof PRODUCT_CATEGORIES)[number]["value"];
