@@ -11,7 +11,9 @@ export default function CategoryPerformanceTable({
   return (
     <div className="bg-white shadow-md p-6 rounded-xl">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-lg font-bold text-gray-800">Profit by Category</h2>
+        <h2 className="text-lg font-bold text-gray-800">
+          Utilidad por categoría
+        </h2>
       </div>
 
       <div className="overflow-x-auto">
@@ -19,13 +21,13 @@ export default function CategoryPerformanceTable({
           <thead className="text-sm sm:text-base">
             <tr>
               <th className="py-2 px-2 md:px-4 font-semibold text-gray-900">
-                Category
+                Categoría
               </th>
               <th className="py-2 px-2 md:px-4 font-semibold text-gray-900">
-                Sales Volume
+                Volumen de ventas
               </th>
               <th className="py-2 px-2 md:px-4 font-semibold text-gray-900">
-                Total Profit
+                Utilidad total
               </th>
             </tr>
           </thead>
@@ -54,7 +56,7 @@ export default function CategoryPerformanceTable({
                   colSpan={3}
                   className="py-8 text-center text-gray-400 italic"
                 >
-                  No data available for this period.
+                  No hay datos disponibles para este período.
                 </td>
               </tr>
             )}
