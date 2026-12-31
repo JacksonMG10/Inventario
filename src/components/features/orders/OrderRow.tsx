@@ -17,6 +17,12 @@ interface OrderRowProps {
   onViewItems: () => void;
 }
 
+const STATUS_LABELS: Record<string, string> = {
+  Pending: "Pendiente",
+  Shipped: "Enviada",
+  Completed: "Completada",
+};
+
 export default function OrderRow({
   order,
   onOrderChange,
@@ -43,7 +49,7 @@ export default function OrderRow({
       const result = await updateOrder(null, formData);
       if (result.success) {
         setIsEditing(false);
-        alert("Order updated!");
+        alert("¡Orden actualizada!");
         onOrderChange();
       } else {
         alert(result.message);
@@ -54,7 +60,7 @@ export default function OrderRow({
   const handleDelete = async () => {
     if (
       !window.confirm(
-        "Are you sure you want to delete this order? This action cannot be undone."
+        "¿Estás seguro de que deseas eliminar esta orden? Esta acción no se puede deshacer."
       )
     ) {
       return;
@@ -87,7 +93,7 @@ export default function OrderRow({
           onClick={onViewItems}
           className="text-xs sm:text-base text-blue-600 hover:underline cursor-pointer"
         >
-          {order.items.length} Product(s)
+          {order.items.length} Producto(s)
         </button>
       </td>
 
@@ -101,7 +107,7 @@ export default function OrderRow({
             disabled={isSaving || isDeleting}
           />
         ) : order.expected_delivery_date ? (
-          new Date(order.expected_delivery_date).toLocaleDateString("id-ID")
+          new Date(order.expected_delivery_date).toLocaleDateString("es-CO")
         ) : (
           "N/A"
         )}
@@ -117,12 +123,14 @@ export default function OrderRow({
             className="border rounded-md p-1 w-fit"
             disabled={isSaving || isDeleting}
           >
-            <option value="Pending">Pending</option>
-            <option value="Shipped">Shipped</option>
-            <option value="Completed">Completed</option>
+            <option value="Pending">Pendiente</option>
+            <option value="Shipped">Enviada</option>
+            <option value="Completed">Completada</option>
           </select>
         ) : (
-          <span className={getOrderStatus(order.status)}>{order.status}</span>
+          <span className={getOrderStatus(order.status)}>
+            {STATUS_LABELS[order.status] ?? order.status}
+          </span>
         )}
       </td>
 
@@ -153,7 +161,9 @@ export default function OrderRow({
               onClick={() => setIsEditing(true)}
               className="flex items-center gap-1 text-xs"
               disabled={isCompleted}
-              title={isCompleted ? "Cannot edit complete order" : "Edit"}
+              title={
+                isCompleted ? "No se puede editar una orden completada" : "Editar"
+              }
             >
               <EditIcon className="w-4 h-4 text-gray-900" />
             </Button>
@@ -162,7 +172,11 @@ export default function OrderRow({
               onClick={handleDelete}
               className="flex items-center gap-1 text-xs text-red-500"
               disabled={isCompleted || isDeleting}
-              title={isCompleted ? "Cannot delete complete order" : "Delete"}
+              title={
+                isCompleted
+                  ? "No se puede eliminar una orden completada"
+                  : "Eliminar"
+              }
             >
               {isDeleting ? (
                 "..."
