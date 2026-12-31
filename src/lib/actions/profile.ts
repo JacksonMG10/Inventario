@@ -21,11 +21,11 @@ export async function getProfile(): Promise<User | null> {
       .single();
 
     if (error) {
-      console.error("Error fetching profile DB:", error);
+      console.error("Error al obtener el perfil en la BD:", error);
       return {
         id: authUser.id,
         email: authUser.email!,
-        name: "User",
+        name: "Usuario",
         profile_picture: null,
       };
     }
@@ -33,13 +33,13 @@ export async function getProfile(): Promise<User | null> {
     return {
       id: authUser.id,
       email: authUser.email!,
-      name: profile.name || "User",
+      name: profile.name || "Usuario",
       profile_picture: profile.profile_picture,
       created_at: profile.created_at,
       updated_at: profile.updated_at,
     };
   } catch (error) {
-    console.error("Unexpected error in getProfile:", error);
+    console.error("Error inesperado en getProfile:", error);
     return null;
   }
 }
@@ -55,21 +55,28 @@ export async function updateProfile(
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return { success: false, message: "Unauthorized" };
+    return { success: false, message: "No autorizado." };
   }
 
-  const fullName = formData.get("full_name") as string;
-  const imageFile = formData.get("profile_picture") as File;
+  const fullName = (formData.get("full_name") as string)?.trim();
+  const imageFile = formData.get("profile_picture") as File | null;
 
-  let publicUrl = null;
+  if (!fullName) {
+    return { success: false, message: "El nombre completo es obligatorio." };
+  }
+
+  let publicUrl: string | null = null;
 
   if (imageFile && imageFile.size > 0 && imageFile.name !== "undefined") {
     if (!imageFile.type.startsWith("image/")) {
-      return { success: false, message: "File must be an image." };
+      return { success: false, message: "El archivo debe ser una imagen." };
     }
 
     if (imageFile.size > 2 * 1024 * 1024) {
-      return { success: false, message: "File size must be less than 2MB." };
+      return {
+        success: false,
+        message: "El archivo debe pesar menos de 2 MB.",
+      };
     }
 
     const fileName = `${Date.now()}-${imageFile.name}`;
@@ -82,8 +89,8 @@ export async function updateProfile(
       });
 
     if (uploadError) {
-      console.error("Upload error:", uploadError);
-      return { success: false, message: "Failed to upload image." };
+      console.error("Error al subir la imagen de perfil:", uploadError);
+      return { success: false, message: "No se pudo subir la imagen." };
     }
 
     const { data: urlData } = supabase.storage
@@ -108,9 +115,10 @@ export async function updateProfile(
     .eq("id", user.id);
 
   if (dbError) {
-    return { success: false, message: "Failed to update profile." };
+    console.error("Error al actualizar el perfil en la BD:", dbError);
+    return { success: false, message: "No se pudo actualizar el perfil." };
   }
 
   revalidatePath("/settings");
-  return { success: true, message: "Profile updated successfully!" };
+  return { success: true, message: "¡Perfil actualizado con éxito!" };
 }
