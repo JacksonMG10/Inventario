@@ -8,7 +8,7 @@ export default function AuthLayout({
   return (
     <div className="flex flex-row items-center justify-around h-screen">
       <Image
-        src="/logo-BM.svg"
+        src="/logo-BM.jpeg"
         width={300}
         height={200}
         alt="Logo BM"
