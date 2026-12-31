@@ -14,7 +14,10 @@ import Modal from "@/components/ui/Modal";
 import LabeledInput from "@/components/ui/LabeledInput";
 import LabeledSelect from "@/components/ui/LabeledSelect";
 import SearchableSelect from "@/components/ui/SearchableSelect";
-import { formatDisplayPhoneNumber } from "@/lib/utils/formatters";
+import {
+  formatCurrency,
+  formatDisplayPhoneNumber,
+} from "@/lib/utils/formatters";
 import {
   FormState,
   SupplierOption,
@@ -123,11 +126,11 @@ export default function AddOrder({
     const costNum = parseFloat(currentItem.cost_per_item);
 
     if (!currentItem.product_id || isNaN(quantityNum) || quantityNum <= 0) {
-      alert("Please select a product and enter a valid quantity.");
+      alert("Por favor, selecciona un producto e ingresa una cantidad válida.");
       return;
     }
     if (isNaN(costNum) || costNum < 0) {
-      alert("Please enter a valid cost per item.");
+      alert("Por favor, ingresa un costo unitario válido.");
       return;
     }
 
@@ -155,16 +158,16 @@ export default function AddOrder({
         onClick={() => setShowForm(true)}
         className="flex items-center text-xs sm:text-base"
       >
-        Add Order
+        Agregar orden
       </Button>
       <Modal
         isOpen={showForm}
         onClose={handleDiscard}
-        title="New Purchase Order"
+        title="Nueva orden de compra"
         footer={
           <>
             <Button type="button" variant="secondary" onClick={handleDiscard}>
-              Discard
+              Cancelar
             </Button>
             <Button
               type="submit"
@@ -172,10 +175,10 @@ export default function AddOrder({
               disabled={isPending || items.length === 0}
             >
               {isPending
-                ? "Saving..."
+                ? "Guardando..."
                 : items.length === 0
-                ? "Add items to save"
-                : "Save Order"}
+                ? "Agrega productos para guardar"
+                : "Guardar orden"}
             </Button>
           </>
         }
@@ -188,17 +191,17 @@ export default function AddOrder({
         >
           <input type="hidden" name="items" value={JSON.stringify(items)} />
           <SearchableSelect
-            label="Supplier"
+            label="Proveedor"
             name="supplier_id"
             options={supplierOptions}
             onSelect={setSelectedSupplierId}
             value={selectedSupplierId}
             disabled={isHeaderLocked}
-            placeholder="Search Supplier..."
+            placeholder="Buscar proveedor..."
             required
           />
           <LabeledInput
-            label="Expected Delivery"
+            label="Fecha estimada de entrega"
             id="expected_delivery_date"
             name="expected_delivery_date"
             type="date"
@@ -213,7 +216,7 @@ export default function AddOrder({
             required
           />
           <LabeledSelect
-            label="Order Status"
+            label="Estado de la orden"
             id="status"
             name="status"
             value={orderStatus}
@@ -226,7 +229,7 @@ export default function AddOrder({
             required
           >
             <option value="" disabled>
-              Select order status
+              Selecciona el estado de la orden
             </option>
             {ORDER_STATUSES.map((status) => (
               <option key={status.value} value={status.value}>
@@ -236,11 +239,13 @@ export default function AddOrder({
           </LabeledSelect>
           {isHeaderLocked && (
             <p className="text-xs text-center text-gray-500 -mt-2">
-              (Remove all items to change supplier or status)
+              (Elimina todos los productos para cambiar el proveedor o el estado)
             </p>
           )}
           <div className="border-t pt-4">
-            <h3 className="font-semibold text-lg mb-2">Order Items</h3>
+            <h3 className="font-semibold text-lg mb-2">
+              Productos de la orden
+            </h3>
             <div
               className={`
                 flex flex-col gap-2 p-2 border rounded-md bg-gray-50
@@ -248,21 +253,21 @@ export default function AddOrder({
               `}
             >
               <SearchableSelect
-                label="Product"
+                label="Producto"
                 name="product_id"
                 options={productOptions}
                 onSelect={handleProductSelect}
                 disabled={isItemFormDisabled}
                 placeholder={
                   !selectedSupplierId
-                    ? "Select a supplier first..."
-                    : "Search Product..."
+                    ? "Selecciona un proveedor primero..."
+                    : "Buscar producto..."
                 }
                 required
                 key={itemFormKey}
               />
               <LabeledInput
-                label="Quantity"
+                label="Cantidad"
                 id="temp_qty"
                 type="number"
                 value={currentItem.quantity}
@@ -275,7 +280,7 @@ export default function AddOrder({
                 disabled={isItemFormDisabled}
               />
               <LabeledInput
-                label="Cost / item"
+                label="Costo unitario"
                 id="temp_cost"
                 type="number"
                 value={currentItem.cost_per_item}
@@ -293,7 +298,7 @@ export default function AddOrder({
                 onClick={handleAddItem}
                 disabled={isItemFormDisabled}
               >
-                Add Item to Order
+                Agregar producto a la orden
               </Button>
             </div>
             <ul className="mt-4 space-y-2">
@@ -305,7 +310,7 @@ export default function AddOrder({
                   <div>
                     <p className="font-medium">{item.product_name}</p>
                     <p className="text-sm text-gray-500">
-                      {item.quantity} units @ {item.cost_per_item}
+                      {item.quantity} uds. x {formatCurrency(item.cost_per_item)}
                     </p>
                   </div>
                   <button
@@ -313,7 +318,7 @@ export default function AddOrder({
                     onClick={() => handleRemoveItem(index)}
                     className="text-red-500 hover:text-red-700"
                   >
-                    Remove
+                    Eliminar
                   </button>
                 </li>
               ))}
