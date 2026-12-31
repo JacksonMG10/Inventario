@@ -19,29 +19,29 @@ export default function OverallInventory({
 }: OverallInventoryProps) {
   return (
     <div className="bg-white shadow-md p-4 rounded-md">
-      <h1 className="sm:text-lg tracking-wide pb-2">Overall Inventory</h1>
+      <h1 className="sm:text-lg tracking-wide pb-2">Inventario general</h1>
       <div className="flex flex-row justify-between gap-6">
         <StatCard
-          title="Categories"
+          title="Categorías"
           titleColor="text-blue-600"
           value={totalCategories}
-          description="Total Categories"
+          description="Total de categorías"
         />
         <StatCardDouble
-          title="Products"
+          title="Productos"
           titleColor="text-yellow-700"
           valueA={totalProducts}
-          descriptionA="Total Products"
+          descriptionA="Total de productos"
           valueB={formatCurrencyShort(totalInventoryValue)}
-          descriptionB="Total Value"
+          descriptionB="Valor total"
         />
         <StatCardDouble
-          title="Stocks Warning"
+          title="Alertas de stock"
           titleColor="text-red-400"
           valueA={lowStockCount}
-          descriptionA="Low Stock"
+          descriptionA="Stock bajo"
           valueB={noStockCount}
-          descriptionB="Not in Stock"
+          descriptionB="Agotados"
         />
       </div>
     </div>
