@@ -55,7 +55,7 @@ export async function getProductHistory(
         price_per_unit: item.cost_per_item,
         total_price: item.quantity * item.cost_per_item,
         status: item.order.status,
-        party_name: item.order.supplier?.supplier_name || "Unknown Supplier",
+        party_name: item.order.supplier?.supplier_name || "Proveedor desconocido",
       };
     })
     .filter((item): item is HistoryItem => item !== null);
@@ -72,14 +72,19 @@ export async function getProductHistory(
         price_per_unit: item.price_at_sale,
         total_price: item.quantity * item.price_at_sale,
         status: "Completed",
-        party_name: item.sale.customer?.name || "General Customer",
+        party_name: item.sale.customer?.name || "Cliente general",
       };
     })
     .filter((item): item is HistoryItem => item !== null);
 
-  const history = [...purchases, ...sales].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  const history = [...purchases, ...sales].sort((a, b) => {
+    const timeA = new Date(a.date).getTime();
+    const timeB = new Date(b.date).getTime();
+    if (Number.isNaN(timeA) && Number.isNaN(timeB)) return 0;
+    if (Number.isNaN(timeA)) return 1;
+    if (Number.isNaN(timeB)) return -1;
+    return timeB - timeA;
+  });
 
   return history;
 }
