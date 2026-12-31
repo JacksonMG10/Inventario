@@ -80,13 +80,13 @@ export default function UserDropdown({ user }: { user: User }) {
               onClick={() => setIsOpen(false)}
               className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
             >
-              Account Settings
+              Configuración de la cuenta
             </Link>
             <button
               onClick={() => logout()}
               className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors"
             >
-              Log Out
+              Cerrar sesión
             </button>
           </div>
         </div>
