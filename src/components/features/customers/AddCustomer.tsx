@@ -52,12 +52,12 @@ export default function AddCustomer({
         onClick={() => setShowForm(true)}
         className="text-xs sm:text-base"
       >
-        Add Customer
+        Agregar cliente
       </Button>
       <Modal
         isOpen={showForm}
         onClose={handleDiscard}
-        title="New Customer"
+        title="Nuevo cliente"
         footer={
           <>
             <Button
@@ -66,21 +66,21 @@ export default function AddCustomer({
               onClick={handleDiscard}
               className="text-xs sm:text-base"
             >
-              Discard
+              Cancelar
             </Button>
             <Button
               type="submit"
-              form="supplier-form"
+              form="customer-form"
               disabled={isPending}
               className="text-xs sm:text-base"
             >
-              {isPending ? "Adding..." : "Add Customer"}
+              {isPending ? "Guardando..." : "Agregar cliente"}
             </Button>
           </>
         }
       >
         <form
-          id="supplier-form"
+          id="customer-form"
           ref={formRef}
           action={formAction}
           className="flex flex-col gap-5"
@@ -88,27 +88,27 @@ export default function AddCustomer({
           <LabeledInput
             id="customer_name"
             name="customer_name"
-            label="Customer Name"
+            label="Nombre del cliente"
             type="text"
-            placeholder="e.g., Andi Budaya"
+            placeholder="Ej: Juan Pérez"
             required
           />
 
           <LabeledInput
             id="address"
             name="address"
-            label="Address Customer"
+            label="Dirección"
             type="text"
-            placeholder="e.g., Jl. Abadi Jaya"
+            placeholder="Ej: Calle 10 # 20-30, Bogotá"
             required
           />
 
           <LabeledInput
             id="contact_number"
             name="contact_number"
-            label="Contact Number"
-            type="number"
-            placeholder="e.g., 081234567890"
+            label="Teléfono / Celular"
+            type="tel"
+            placeholder="Ej: 3001234567"
             required
           />
         </form>
