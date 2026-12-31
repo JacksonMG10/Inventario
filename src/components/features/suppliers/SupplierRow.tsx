@@ -45,7 +45,7 @@ export default function SupplierRow({
         setIsCopied(false);
       }, 2000);
     } else {
-      alert("Failed to copy phone number.");
+      alert("No se pudo copiar el número de teléfono.");
     }
   };
 
@@ -61,7 +61,7 @@ export default function SupplierRow({
       const result = await updateSupplier(null, formData);
       if (result.success) {
         setIsEditing(false);
-        alert("Supplier updated!");
+        alert("¡Proveedor actualizado!");
         onOrderChange();
       } else {
         alert(result.message);
@@ -70,12 +70,12 @@ export default function SupplierRow({
   };
 
   const handleDelete = () => {
-    if (!confirm("Are you sure? This will delete the supplier.")) return;
+    if (!confirm("¿Estás seguro? Se eliminará el proveedor.")) return;
 
     startTransition(async () => {
       const result = await deleteSupplier(supplier.id);
       if (result.success) {
-        alert("Supplier deleted!");
+        alert("¡Proveedor eliminado!");
         onOrderChange();
       } else {
         alert(result.message);
@@ -118,7 +118,7 @@ export default function SupplierRow({
       <td className="py-2 px-4 cursor-pointer" onClick={handleCopyPhone}>
         {isEditing ? (
           <input
-            type="number"
+            type="tel"
             value={editData.contact_number}
             onChange={(e) =>
               setEditData({ ...editData, contact_number: e.target.value })
@@ -133,7 +133,7 @@ export default function SupplierRow({
             }`}
           >
             {isCopied
-              ? "Copied!"
+              ? "¡Copiado!"
               : formatDisplayPhoneNumber(supplier.contact_number)}
           </span>
         )}
