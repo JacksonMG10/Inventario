@@ -32,8 +32,9 @@ export async function insertOrder(
     if (!Array.isArray(parsed)) {
       return { success: false, message: "Los ítems de la orden son inválidos." };
     }
-    items = parsed.map((item: OrderItemState) => ({
+    items = parsed.map((item: OrderItemState & { product_name?: string }) => ({
       product_id: Number.parseInt(item.product_id, 10),
+      product_name: item.product_name ?? "",
       quantity: Number.parseInt(item.quantity, 10),
       cost_per_item: Number.parseFloat(item.cost_per_item),
     }));
@@ -95,10 +96,7 @@ export async function updateOrder(
     });
 
     if (rpcError) {
-      console.error(
-        "Error RPC (complete_purchase_order):",
-        rpcError.message
-      );
+      console.error("Error RPC (complete_purchase_order):", rpcError.message);
       return { success: false, message: rpcError.message };
     }
   } else {
