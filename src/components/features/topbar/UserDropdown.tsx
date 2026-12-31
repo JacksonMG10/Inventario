@@ -24,13 +24,16 @@ export default function UserDropdown({ user }: { user: User }) {
   return (
     <div className="relative" ref={menuRef}>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-label="Menú de usuario"
+        aria-expanded={isOpen}
         className="w-10 h-10 rounded-full overflow-hidden cursor-pointer border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all flex items-center justify-center bg-gray-100"
       >
         {user.profile_picture ? (
           <Image
             src={user.profile_picture}
-            alt={user.name}
+            alt={user.name || "Foto de perfil"}
             width={40}
             height={40}
             className="object-cover w-full h-full"
@@ -50,7 +53,7 @@ export default function UserDropdown({ user }: { user: User }) {
                 {user.profile_picture ? (
                   <Image
                     src={user.profile_picture}
-                    alt={user.name}
+                    alt={user.name || "Foto de perfil"}
                     fill
                     className="object-cover"
                   />
@@ -83,6 +86,7 @@ export default function UserDropdown({ user }: { user: User }) {
               Configuración de la cuenta
             </Link>
             <button
+              type="button"
               onClick={() => logout()}
               className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors"
             >
