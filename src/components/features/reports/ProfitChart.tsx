@@ -9,12 +9,15 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { formatCurrency } from "@/lib/utils/formatters";
 import { ProfitChartData } from "@/lib/types";
 
 export default function ProfitChart({ data }: { data: ProfitChartData[] }) {
   return (
     <div className="bg-white shadow-md p-6 rounded-xl w-full">
-      <h2 className="text-lg font-bold text-gray-800 mb-6">Profit Trend</h2>
+      <h2 className="text-lg font-bold text-gray-800 mb-6">
+        Tendencia de utilidades
+      </h2>
       <div className="h-[300px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
@@ -44,14 +47,12 @@ export default function ProfitChart({ data }: { data: ProfitChartData[] }) {
                 border: "none",
                 boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
               }}
-              formatter={(value: number) =>
-                `Rp ${value.toLocaleString("id-ID")}`
-              }
+              formatter={(value) => formatCurrency(Number(value ?? 0))}
             />
             <Area
               type="monotone"
               dataKey="revenue"
-              name="Revenue"
+              name="Ingresos"
               stroke="#3B82F6"
               fillOpacity={1}
               fill="url(#colorRevenue)"
@@ -59,7 +60,7 @@ export default function ProfitChart({ data }: { data: ProfitChartData[] }) {
             <Area
               type="monotone"
               dataKey="profit"
-              name="Profit"
+              name="Utilidad"
               stroke="#22C55E"
               fillOpacity={1}
               fill="url(#colorProfit)"
