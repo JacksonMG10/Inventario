@@ -2,8 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { getProductHistory } from "@/lib/actions/history";
-import { formatCurrency, formatDate, getStatusColor } from "@/lib/utils/formatters";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusColor,
+} from "@/lib/utils/formatters";
 import { Product, HistoryItem } from "@/lib/types";
+
+const STATUS_LABELS: Record<string, string> = {
+  Pending: "Pendiente",
+  Shipped: "Enviada",
+  Completed: "Completada",
+  Cancelled: "Cancelada",
+  Paid: "Pagada",
+  Unpaid: "Pendiente de pago",
+};
 
 export default function ProductHistoryTab({ product }: { product: Product }) {
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -15,7 +28,7 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
         const data = await getProductHistory(product.id);
         setHistory(data);
       } catch (error) {
-        console.error("Failed to fetch history:", error);
+        console.error("Error al cargar el historial:", error);
       } finally {
         setLoading(false);
       }
@@ -26,7 +39,7 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
   if (loading) {
     return (
       <div className="p-8 text-center text-gray-500 animate-pulse bg-gray-50 rounded-lg">
-        Loading history data...
+        Cargando historial...
       </div>
     );
   }
@@ -34,7 +47,7 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
   if (history.length === 0) {
     return (
       <div className="p-8 text-center text-gray-500 border border-dashed border-gray-300 rounded-lg">
-        No transaction history found for this product.
+        No se encontró historial de movimientos para este producto.
       </div>
     );
   }
@@ -42,9 +55,11 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
   return (
     <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
       <div className="mb-6 border-b pb-4">
-        <h2 className="text-lg font-bold text-gray-900">Transaction History</h2>
+        <h2 className="text-lg font-bold text-gray-900">
+          Historial de movimientos
+        </h2>
         <p className="text-sm text-gray-500 mt-1">
-          Track all purchase orders (Restock) and sales activity for{" "}
+          Consulta todas las órdenes de compra (reabastecimiento) y ventas de{" "}
           <span className="font-semibold text-gray-900">
             {product.product_name}
           </span>
@@ -56,15 +71,15 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-50 border-b border-gray-100 text-gray-500 uppercase tracking-wider text-xs">
               <tr>
-                <th className="px-6 py-3 font-semibold">Date</th>
-                <th className="px-6 py-3 font-semibold">Activity</th>
-                <th className="px-6 py-3 font-semibold">Party</th>
-                <th className="px-6 py-3 font-semibold text-right">Qty</th>
+                <th className="px-6 py-3 font-semibold">Fecha</th>
+                <th className="px-6 py-3 font-semibold">Actividad</th>
+                <th className="px-6 py-3 font-semibold">Tercero</th>
+                <th className="px-6 py-3 font-semibold text-right">Cant.</th>
                 <th className="px-6 py-3 font-semibold text-right">
-                  Unit Price
+                  Precio unitario
                 </th>
                 <th className="px-6 py-3 font-semibold text-right">Total</th>
-                <th className="px-6 py-3 font-semibold text-center">Status</th>
+                <th className="px-6 py-3 font-semibold text-center">Estado</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -85,7 +100,7 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
                           : "bg-blue-100 text-blue-700"
                       }`}
                     >
-                      {item.type === "sale" ? "Sold" : "Restock"}
+                      {item.type === "sale" ? "Venta" : "Reabastecimiento"}
                     </span>
                     <div className="text-[10px] text-gray-400 mt-1">
                       {item.id}
@@ -119,7 +134,7 @@ export default function ProductHistoryTab({ product }: { product: Product }) {
                         item.status
                       )}`}
                     >
-                      {item.status}
+                      {STATUS_LABELS[item.status] ?? item.status}
                     </span>
                   </td>
                 </tr>
