@@ -19,7 +19,8 @@ export default async function ReportsPage({
 
   const data = await getReportData(start, end);
 
-  if (!data) return <div className="p-8 text-center">Loading data...</div>;
+  if (!data)
+    return <div className="p-8 text-center">Cargando datos...</div>;
 
   return (
     <div className="flex flex-col gap-3 md:mr-3">
