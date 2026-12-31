@@ -43,11 +43,11 @@ export default function NotificationDropdown({
         <div className="absolute right-0 top-full mt-3 w-80 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top-right z-50">
           <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
             <h3 className="font-semibold text-gray-900 text-sm">
-              Notifications
+              Notificaciones
             </h3>
             {notifCount > 0 && (
               <span className="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-medium">
-                {notifCount} Low Stock
+                {notifCount} con stock bajo
               </span>
             )}
           </div>
@@ -55,9 +55,9 @@ export default function NotificationDropdown({
           <div className="max-h-80 overflow-y-auto">
             {alerts.length === 0 ? (
               <div className="p-8 text-center text-gray-500 text-sm">
-                No notifications yet.
+                No tienes notificaciones.
                 <br />
-                Your stock is healthy!
+                ¡Tu inventario está al día!
               </div>
             ) : (
               <ul className="divide-y divide-gray-50">
@@ -90,7 +90,7 @@ export default function NotificationDropdown({
                           {item.product_name}
                         </p>
                         <p className="text-xs text-red-500 font-medium mt-0.5">
-                          Only {item.amount_stock} left in stock
+                          Solo quedan {item.amount_stock} en stock
                         </p>
                       </div>
                     </Link>
@@ -107,7 +107,7 @@ export default function NotificationDropdown({
                 onClick={() => setIsOpen(false)}
                 className="block text-center text-xs text-blue-600 hover:underline py-1"
               >
-                View All Inventory
+                Ver todo el inventario
               </Link>
             </div>
           )}
