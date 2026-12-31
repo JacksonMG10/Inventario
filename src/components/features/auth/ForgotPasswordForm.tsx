@@ -22,15 +22,15 @@ export default function ForgotPasswordForm() {
         id="email"
         name="email"
         type="email"
-        label="Email"
-        placeholder="Enter your email"
+        label="Correo electrónico"
+        placeholder="Ingresa tu correo electrónico"
         required
       />
 
       {state?.error && <p className="text-red-500">{state?.error}</p>}
       {state?.success && <p className="text-green-600">{state?.success}</p>}
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Sending..." : "Send Reset Link"}
+        {isPending ? "Enviando..." : "Enviar enlace de recuperación"}
       </Button>
     </form>
   );
