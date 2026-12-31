@@ -81,7 +81,9 @@ export default function ProductOverviewTab({
   };
 
   const handleDelete = () => {
-    if (!window.confirm("Are you sure you want to delete this product?"))
+    if (
+      !window.confirm("¿Estás seguro de que deseas eliminar este producto?")
+    )
       return;
     startDeleteTransition(async () => {
       const result = await deleteProduct(product.id);
@@ -121,9 +123,11 @@ export default function ProductOverviewTab({
       {isEditing && <input type="hidden" name="id" value={product.id} />}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b pb-4 gap-4">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">Product Overview</h2>
+          <h2 className="text-lg font-bold text-gray-900">
+            Resumen del producto
+          </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Manage details and stock information for{" "}
+            Gestiona los detalles y la información de stock de{" "}
             <span className="font-semibold text-gray-900">
               {product.product_name}
             </span>
@@ -138,7 +142,7 @@ export default function ProductOverviewTab({
                 disabled={isPending}
                 className="flex items-center gap-2"
               >
-                <SaveIcon className="w-4 h-4" /> Save
+                <SaveIcon className="w-4 h-4" /> Guardar
               </Button>
               <Button
                 type="button"
@@ -147,7 +151,7 @@ export default function ProductOverviewTab({
                 disabled={isPending}
                 className="flex items-center gap-2"
               >
-                <CloseIcon className="w-4 h-4" /> Cancel
+                <CloseIcon className="w-4 h-4" /> Cancelar
               </Button>
             </>
           ) : (
@@ -158,7 +162,7 @@ export default function ProductOverviewTab({
                 onClick={handleEdit}
                 className="flex items-center gap-2"
               >
-                <EditIcon className="w-4 h-4" /> Edit
+                <EditIcon className="w-4 h-4" /> Editar
               </Button>
               <Button
                 type="button"
@@ -167,7 +171,7 @@ export default function ProductOverviewTab({
                 disabled={isDeleting}
                 className="flex items-center gap-2 text-red-600 hover:bg-red-50 hover:border-red-200"
               >
-                <DeleteIcon className="w-4 h-4" /> Delete
+                <DeleteIcon className="w-4 h-4" /> Eliminar
               </Button>
             </>
           )}
@@ -178,39 +182,39 @@ export default function ProductOverviewTab({
         <div className="w-full md:w-2/3 flex flex-col gap-6">
           <div>
             <h3 className="font-bold text-gray-900 mb-4">
-              Product Information
+              Información del producto
             </h3>
             <div className="flex flex-col gap-3">
               {isEditing ? (
                 <>
                   <LabeledInput
                     id="product_name"
-                    label="Product Name"
+                    label="Nombre del producto"
                     name="product_name"
                     defaultValue={product.product_name}
                   />
                   <LabeledInput
                     id="product_type"
-                    label="Type"
+                    label="Tipo"
                     name="product_type"
                     defaultValue={product.product_type}
                   />
                   <LabeledInput
                     id="product_category"
-                    label="Category"
+                    label="Categoría"
                     name="product_category"
                     defaultValue={product.product_category}
                   />
                   <LabeledInput
                     id="buy_price"
-                    label="Buy Price"
+                    label="Precio de compra"
                     name="buy_price"
                     type="number"
                     defaultValue={product.buy_price}
                   />
                   <LabeledInput
                     id="sell_price"
-                    label="Sell Price"
+                    label="Precio de venta"
                     name="sell_price"
                     type="number"
                     defaultValue={product.sell_price}
@@ -218,15 +222,18 @@ export default function ProductOverviewTab({
                 </>
               ) : (
                 <>
-                  <InfoRow label="Product Name" value={product.product_name} />
-                  <InfoRow label="Type" value={product.product_type} />
-                  <InfoRow label="Category" value={product.product_category} />
                   <InfoRow
-                    label="Buy Price"
+                    label="Nombre del producto"
+                    value={product.product_name}
+                  />
+                  <InfoRow label="Tipo" value={product.product_type} />
+                  <InfoRow label="Categoría" value={product.product_category} />
+                  <InfoRow
+                    label="Precio de compra"
                     value={formatCurrency(product.buy_price)}
                   />
                   <InfoRow
-                    label="Sell Price"
+                    label="Precio de venta"
                     value={formatCurrency(product.sell_price)}
                   />
                 </>
@@ -236,19 +243,19 @@ export default function ProductOverviewTab({
 
           <div>
             <h3 className="font-bold text-gray-900 mb-4">
-              Supplier Information
+              Información del proveedor
             </h3>
             <div className="flex flex-col gap-3">
-              <InfoRow label="Name" value={product.supplier?.supplier_name} />
+              <InfoRow label="Nombre" value={product.supplier?.supplier_name} />
               <InfoRow
-                label="Contact"
+                label="Contacto"
                 value={
                   <span
                     className="cursor-pointer hover:text-blue-600"
                     onClick={handleCopyPhone}
                   >
                     {isCopied
-                      ? "Copied!"
+                      ? "¡Copiado!"
                       : formatDisplayPhoneNumber(
                           product.supplier?.contact_number ?? null
                         )}
@@ -256,7 +263,7 @@ export default function ProductOverviewTab({
                 }
               />
               <InfoRow
-                label="Link"
+                label="Enlace"
                 value={
                   <Link
                     href={formatPurchaseLink(
@@ -302,23 +309,23 @@ export default function ProductOverviewTab({
 
           <div className="bg-gray-50 p-4 rounded-lg">
             <h4 className="font-semibold text-sm text-gray-900 mb-3 uppercase">
-              Inventory Status
+              Estado del inventario
             </h4>
             <div className="flex flex-col gap-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600">Current Stock</span>
+                <span className="text-gray-600">Stock actual</span>
                 <span className="font-medium">{product.amount_stock}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Pending</span>
+                <span className="text-gray-600">Pendiente</span>
                 <span className="font-medium text-orange-600">+{pending}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Shipped</span>
+                <span className="text-gray-600">Enviado</span>
                 <span className="font-medium text-blue-600">+{shipped}</span>
               </div>
               <div className="border-t pt-2 mt-2 flex justify-between font-bold">
-                <span>Projected</span>
+                <span>Proyectado</span>
                 <span>{product.amount_stock + pending + shipped}</span>
               </div>
             </div>
