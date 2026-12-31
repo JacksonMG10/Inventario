@@ -21,7 +21,7 @@ export default function UpdatePasswordForm() {
       window.history.replaceState({}, document.title, "/update-password");
 
       if (!token_hash) {
-        setErrorMessage("Invalid or missing token.");
+        setErrorMessage("El enlace de recuperación no es válido o está incompleto.");
         return;
       }
 
@@ -32,7 +32,7 @@ export default function UpdatePasswordForm() {
 
       if (error) {
         console.error("Verify Otp error:", error);
-        setErrorMessage("Your reset link is invalid or expired.");
+        setErrorMessage("Tu enlace de recuperación no es válido o ha expirado.");
       }
     };
 
@@ -54,7 +54,7 @@ export default function UpdatePasswordForm() {
     if (error) {
       setErrorMessage(error.message);
     } else {
-      setSuccess("Password updated successfully!");
+      setSuccess("¡Contraseña actualizada correctamente!");
       setIsRiderecting(true);
       setTimeout(() => {
         supabase.auth.signOut();
@@ -66,7 +66,7 @@ export default function UpdatePasswordForm() {
   };
 
   if (isRedirecting) {
-    return <RedirectingSpinner text="Redirecting to login..." />;
+    return <RedirectingSpinner text="Redirigiendo al inicio de sesión..." />;
   }
 
   return (
@@ -76,13 +76,13 @@ export default function UpdatePasswordForm() {
     >
       <PasswordInput
         name="password"
-        label="New Password"
-        placeholder="Enter your new password"
+        label="Nueva contraseña"
+        placeholder="Ingresa tu nueva contraseña"
       />
       {errorMessage && <p className="text-red-500">{errorMessage}</p>}
       {success && <p className="text-green-600">{success}</p>}
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Updating..." : "Update Password"}
+        {isPending ? "Actualizando..." : "Actualizar contraseña"}
       </Button>
     </form>
   );
