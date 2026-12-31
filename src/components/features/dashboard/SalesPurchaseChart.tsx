@@ -5,6 +5,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from "recharts";
 import { ChartData } from "@/lib/types";
+import { formatCurrency } from "@/lib/utils/formatters";
 
 export default function SalesPurchaseChart({ data }: { data: ChartData[] }) {
   const router = useRouter();
@@ -19,15 +20,15 @@ export default function SalesPurchaseChart({ data }: { data: ChartData[] }) {
   return (
     <div className="bg-white shadow-md p-6 rounded-xl w-full lg:w-2/3">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-lg">Sales & Purchase</h2>
+        <h2 className="text-lg">Ventas y Compras</h2>
         <select 
           value={currentPeriod}
           onChange={handlePeriodChange}
           className="border rounded-md p-1 text-sm text-gray-500 outline-none cursor-pointer bg-transparent"
         >
-          <option value="weekly">Weekly (Last 4 Weeks)</option>
-          <option value="monthly">Monthly (This Year)</option>
-          <option value="yearly">Yearly (Last 3 Years)</option>
+          <option value="weekly">Semanal (Últimas 4 semanas)</option>
+          <option value="monthly">Mensual (Este año)</option>
+          <option value="yearly">Anual (Últimos 3 años)</option>
         </select>
       </div>
 
@@ -60,11 +61,11 @@ export default function SalesPurchaseChart({ data }: { data: ChartData[] }) {
             <Tooltip
               cursor={{ fill: "transparent" }}
               contentStyle={{ borderRadius: "8px", border: "none", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
-              formatter={(value: number) => `Rp ${value.toLocaleString("id-ID")}`}
+              formatter={(value: number) => formatCurrency(value)}
             />
             <Legend iconType="circle" wrapperStyle={{ paddingTop: "20px" }} />
-            <Bar dataKey="purchase" name="Purchase" fill="#EF4444" radius={[4, 4, 0, 0]} barSize={12} />
-            <Bar dataKey="sales" name="Sales" fill="#22C55E" radius={[4, 4, 0, 0]} barSize={12} />
+            <Bar dataKey="purchase" name="Compras" fill="#EF4444" radius={[4, 4, 0, 0]} barSize={12} />
+            <Bar dataKey="sales" name="Ventas" fill="#22C55E" radius={[4, 4, 0, 0]} barSize={12} />
           </BarChart>
         </ResponsiveContainer>
       </div>
