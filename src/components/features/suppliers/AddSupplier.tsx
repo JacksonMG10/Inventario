@@ -50,12 +50,12 @@ const AddSupplier = ({ onOrderChange }: { onOrderChange: () => void }) => {
         onClick={() => setShowForm(true)}
         className="text-xs sm:text-base"
       >
-        Add Supplier
+        Agregar proveedor
       </Button>
       <Modal
         isOpen={showForm}
         onClose={handleDiscard}
-        title="New Supplier"
+        title="Nuevo proveedor"
         footer={
           <>
             <Button
@@ -64,7 +64,7 @@ const AddSupplier = ({ onOrderChange }: { onOrderChange: () => void }) => {
               onClick={handleDiscard}
               className="text-xs sm:text-base"
             >
-              Discard
+              Descartar
             </Button>
             <Button
               type="submit"
@@ -72,7 +72,7 @@ const AddSupplier = ({ onOrderChange }: { onOrderChange: () => void }) => {
               disabled={isPending}
               className="text-xs sm:text-base"
             >
-              {isPending ? "Adding..." : "Add Supplier"}
+              {isPending ? "Agregando..." : "Agregar proveedor"}
             </Button>
           </>
         }
@@ -86,36 +86,36 @@ const AddSupplier = ({ onOrderChange }: { onOrderChange: () => void }) => {
           <LabeledInput
             id="supplier_name"
             name="supplier_name"
-            label="Supplier Name"
+            label="Nombre del proveedor"
             type="text"
-            placeholder="e.g., PT. Stok Abadi"
+            placeholder="Ej.: Distribuidora Andina S.A.S."
             required
           />
 
           <LabeledInput
             id="address"
             name="address"
-            label="Address Supplier"
+            label="Dirección del proveedor"
             type="text"
-            placeholder="e.g., Jl. Stok Abadi"
+            placeholder="Ej.: Calle 72 # 10-34, Bogotá"
             required
           />
 
           <LabeledInput
             id="contact_number"
             name="contact_number"
-            label="Contact Number"
-            type="number"
-            placeholder="e.g., 081234567890"
+            label="Teléfono de contacto"
+            type="tel"
+            placeholder="Ej.: +57 300 123 4567"
             required
           />
 
           <LabeledInput
             id="purchase_link"
             name="purchase_link"
-            label="Purchase Link"
+            label="Enlace de compra"
             type="text"
-            placeholder="e.g., https://tokopedia.com/..."
+            placeholder="Ej.: https://tienda.ejemplo.com/..."
           />
         </form>
       </Modal>
