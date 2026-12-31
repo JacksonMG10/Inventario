@@ -75,7 +75,7 @@ export function ProfileSettings({ user }: ProfileSettingsProps) {
               {displayImage ? (
                 <Image
                   src={displayImage}
-                  alt="Profile Picture"
+                  alt="Foto de perfil"
                   fill
                   className="object-cover"
                 />
@@ -89,7 +89,7 @@ export function ProfileSettings({ user }: ProfileSettingsProps) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <h3 className="font-medium text-gray-900">Profile Picture</h3>
+          <h3 className="font-medium text-gray-900">Foto de perfil</h3>
           <div className="flex gap-3">
             <Button
               type="button"
@@ -100,24 +100,24 @@ export function ProfileSettings({ user }: ProfileSettingsProps) {
                 if (isEditingPhoto) setNewImagePreviewUrl(null);
               }}
             >
-              {isEditingPhoto ? "Cancel" : "Change Photo"}
+              {isEditingPhoto ? "Cancelar" : "Cambiar foto"}
             </Button>
           </div>
           <p className="text-[10px] text-gray-500">
-            JPG, GIF or PNG. Max size of 2MB.
+            JPG, GIF o PNG. Tamaño máximo de 2 MB.
           </p>
         </div>
       </div>
 
       <LabeledInput
-        label="Full Name"
+        label="Nombre completo"
         id="full_name"
         name="full_name"
-        placeholder="Your Name"
+        placeholder="Tu nombre"
         defaultValue={user?.name || ""}
       />
       <LabeledInput
-        label="Email Address"
+        label="Correo electrónico"
         id="email"
         name="email"
         disabled
@@ -127,7 +127,7 @@ export function ProfileSettings({ user }: ProfileSettingsProps) {
 
       <div className="flex justify-end pt-4">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Saving..." : "Save Profile"}
+          {isPending ? "Guardando..." : "Guardar perfil"}
         </Button>
       </div>
     </form>
