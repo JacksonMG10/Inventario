@@ -17,10 +17,10 @@ export default function SaleItemsModal({ sale, onClose }: SaleItemsModalProps) {
     <Modal
       isOpen={!!sale}
       onClose={onClose}
-      title={`Items for Invoice ${sale.invoice_code}`}
+      title={`Productos de la factura ${sale.invoice_code}`}
       footer={
         <Button type="button" variant="secondary" onClick={onClose}>
-          Close
+          Cerrar
         </Button>
       }
     >
@@ -28,19 +28,21 @@ export default function SaleItemsModal({ sale, onClose }: SaleItemsModalProps) {
         {sale.items.map((item, index) => (
           <li key={index} className="border-b pb-3 last:border-0">
             <div className="flex justify-between font-medium">
-              <span>{item.product?.product_name ?? "Product not found"}</span>
-              <span className="text-gray-600">Qty: {item.quantity}</span>
+              <span>
+                {item.product?.product_name ?? "Producto no encontrado"}
+              </span>
+              <span className="text-gray-600">Cant.: {item.quantity}</span>
             </div>
             <div className="text-sm text-gray-500">
               {item.product?.product_type} ({item.product?.product_category})
             </div>
             <div className="flex justify-between text-sm mt-1">
-               <span className="text-gray-500">
-                 @ {formatCurrency(item.price_at_sale)}
-               </span>
-               <span className="font-semibold text-gray-800">
-                 {formatCurrency(item.price_at_sale * item.quantity)}
-               </span>
+              <span className="text-gray-500">
+                @ {formatCurrency(item.price_at_sale)}
+              </span>
+              <span className="font-semibold text-gray-800">
+                {formatCurrency(item.price_at_sale * item.quantity)}
+              </span>
             </div>
           </li>
         ))}
