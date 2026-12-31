@@ -16,13 +16,16 @@ export async function getDashboardStats(period: string = "monthly") {
     .single<DashboardCardStats>();
 
   if (salesError) {
-    console.error("Error fetching dashboard card stats:", salesError.message);
+    console.error(
+      "Error al obtener las estadísticas del panel:",
+      salesError.message
+    );
   }
 
-  const totalRevenue = salesStats?.total_revenue || 0;
-  const totalProfit = salesStats?.total_profit || 0;
-  const totalCost = salesStats?.total_cost || 0;
-  const totalQuantitySold = salesStats?.total_qty_sold || 0;
+  const totalRevenue = Number(salesStats?.total_revenue) || 0;
+  const totalProfit = Number(salesStats?.total_profit) || 0;
+  const totalCost = Number(salesStats?.total_cost) || 0;
+  const totalQuantitySold = Number(salesStats?.total_qty_sold) || 0;
 
   const { data: productsData } = await supabase
     .from("products")
@@ -31,7 +34,8 @@ export async function getDashboardStats(period: string = "monthly") {
     );
 
   const quantityInHand =
-    productsData?.reduce((sum, p) => sum + p.amount_stock, 0) || 0;
+    productsData?.reduce((sum, p) => sum + (Number(p.amount_stock) || 0), 0) ||
+    0;
   const uniqueCategories = new Set(productsData?.map((p) => p.product_category))
     .size;
 
@@ -40,7 +44,7 @@ export async function getDashboardStats(period: string = "monthly") {
     .select("id, total_cost, status, created_at");
 
   const totalPurchaseOrders =
-    orders?.reduce((sum, p) => sum + p.total_cost, 0) || 0;
+    orders?.reduce((sum, p) => sum + (Number(p.total_cost) || 0), 0) || 0;
   const shippedOrders =
     orders?.filter((p) => p.status === "Shipped").length || 0;
   const pendingOrders =
@@ -58,7 +62,8 @@ export async function getDashboardStats(period: string = "monthly") {
     .in("orders.status", ["Pending", "Shipped"]);
 
   const toBeReceived =
-    incomingItems?.reduce((sum, item) => sum + item.quantity, 0) || 0;
+    incomingItems?.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0) ||
+    0;
 
   const { count: supplierCount } = await supabase
     .from("suppliers")
@@ -72,7 +77,7 @@ export async function getDashboardStats(period: string = "monthly") {
   const productSalesMap = new Map<string, number>();
   salesItems?.forEach((item) => {
     const pid = String(item.product_id);
-    const qty = Number(item.quantity);
+    const qty = Number(item.quantity) || 0;
     productSalesMap.set(pid, (productSalesMap.get(pid) || 0) + qty);
   });
 
@@ -81,8 +86,8 @@ export async function getDashboardStats(period: string = "monthly") {
       ?.map((p) => ({
         id: String(p.id),
         name: p.product_name,
-        remainingStock: p.amount_stock,
-        price: p.sell_price,
+        remainingStock: Number(p.amount_stock) || 0,
+        price: Number(p.sell_price) || 0,
         soldQuantity: productSalesMap.get(String(p.id)) || 0,
       }))
       .filter((p) => p.soldQuantity > 0)
@@ -91,12 +96,12 @@ export async function getDashboardStats(period: string = "monthly") {
 
   const lowStock =
     productsData
-      ?.filter((p) => p.amount_stock < LOW_STOCK_THRESHOLD)
-      .sort((a, b) => a.amount_stock - b.amount_stock)
+      ?.filter((p) => (Number(p.amount_stock) || 0) < LOW_STOCK_THRESHOLD)
+      .sort((a, b) => (Number(a.amount_stock) || 0) - (Number(b.amount_stock) || 0))
       .map((p) => ({
         id: String(p.id),
         name: p.product_name,
-        remainingStock: p.amount_stock,
+        remainingStock: Number(p.amount_stock) || 0,
         image: p.product_image,
       })) || [];
 
@@ -109,7 +114,10 @@ export async function getDashboardStats(period: string = "monthly") {
   );
 
   if (chartError) {
-    console.error("Error fetching chart data:", chartError.message);
+    console.error(
+      "Error al obtener los datos de gráficos:",
+      chartError.message
+    );
   }
 
   return {
@@ -120,8 +128,8 @@ export async function getDashboardStats(period: string = "monthly") {
       quantitySold: totalQuantitySold,
     },
     inventory: {
-      quantityInHand: quantityInHand,
-      toBeReceived: toBeReceived,
+      quantityInHand,
+      toBeReceived,
     },
     purchase: {
       cost: totalPurchaseOrders,
