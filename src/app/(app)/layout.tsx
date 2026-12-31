@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Sidebar from "@/components/layout/Sidebar";
 import Topbar from "@/components/layout/Topbar";
 
@@ -15,14 +15,20 @@ const AppLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="flex">
-      <Sidebar
-        isOpen={isMobileSidebarOpen}
-        setIsOpen={setIsMobileSidebarOpen}
-      />
+      <Suspense fallback={null}>
+        <Sidebar
+          isOpen={isMobileSidebarOpen}
+          setIsOpen={setIsMobileSidebarOpen}
+        />
+      </Suspense>
 
       <div className={mainContentClasses}>
-        <Topbar onMenuClick={() => setIsMobileSidebarOpen(true)} />
-        <main className="pt-3 mx-3 md:mx-0">{children}</main>
+        <Suspense fallback={null}>
+          <Topbar onMenuClick={() => setIsMobileSidebarOpen(true)} />
+        </Suspense>
+        <main className="pt-3 mx-3 md:mx-0">
+          <Suspense fallback={null}>{children}</Suspense>
+        </main>
       </div>
     </div>
   );
