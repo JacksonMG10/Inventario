@@ -23,7 +23,7 @@ export default function SignUpForm() {
   }, [router, state.success]);
 
   if (isRedirecting) {
-    return <RedirectingSpinner text="Redirecting to login..." />;
+    return <RedirectingSpinner text="Redirigiendo al inicio de sesión..." />;
   }
 
   return (
@@ -31,22 +31,22 @@ export default function SignUpForm() {
       <InputField
         id="name"
         name="display_name"
-        label="Name"
-        placeholder="Enter your name"
+        label="Nombre"
+        placeholder="Ingresa tu nombre"
         required
       />
       <InputField
         id="email"
         name="email"
         type="email"
-        label="Email"
-        placeholder="Enter your email"
+        label="Correo electrónico"
+        placeholder="Ingresa tu correo electrónico"
         required
       />
       <PasswordInput
         name="password"
-        placeholder="Enter your password"
-        hint="*Must be at least 8 characters."
+        placeholder="Ingresa tu contraseña"
+        hint="*Debe tener al menos 8 caracteres."
       />
       {state.error && (
         <div className="text-red-500">
@@ -55,7 +55,7 @@ export default function SignUpForm() {
       )}
 
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Signing Up..." : "Sign Up"}
+        {isPending ? "Registrando..." : "Registrarse"}
       </Button>
     </form>
   );
