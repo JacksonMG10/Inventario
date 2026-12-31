@@ -13,10 +13,10 @@ type SupplierOption = {
 };
 
 const filterOptions: DropdownOption[] = [
-  { label: "All", value: null },
-  { label: "In Stock", value: "In-Stock" },
-  { label: "Out of Stock", value: "Out of Stock" },
-  { label: "Low Stock", value: "Low Stock" },
+  { label: "Todos", value: null },
+  { label: "Disponible", value: "In-Stock" },
+  { label: "Agotado", value: "Out of Stock" },
+  { label: "Stock bajo", value: "Low Stock" },
 ];
 
 export default function InventoryClientWrapper({
@@ -55,11 +55,11 @@ export default function InventoryClientWrapper({
   return (
     <div className="bg-white shadow-md p-4 rounded-md">
       <div className="flex flex-row justify-between items-center">
-        <h1 className="sm:text-lg tracking-wide">Products</h1>
+        <h1 className="sm:text-lg tracking-wide">Productos</h1>
         <div className="flex flex-row gap-4 tracking-wide">
           <AddProduct suppliers={suppliers} onOrderChange={triggerRefresh} />
           <FilterDropdown
-            label="Filters"
+            label="Filtros"
             icon={<FilterIcon className="w-4 h-4 text-gray-600" />}
             options={filterOptions}
             onSelectFilter={setSelectedFilter}
