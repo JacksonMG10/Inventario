@@ -10,7 +10,7 @@ export default async function OrdersPage() {
     getAllSuppliers(),
     getOverallOrderStats(),
   ]);
-
+  
   const orderStats = stats || {
     pending_count: 0,
     shipped_count: 0,
