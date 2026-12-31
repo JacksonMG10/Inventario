@@ -60,14 +60,14 @@ export default function SaleTable({
           <table className="min-w-full bg-white text-left text-sm sm:text-base">
             <thead>
               <tr>
-                <th className="py-2 px-4 hidden md:table-cell">Invoice</th>
-                <th className="py-2 px-4">Customer</th>
-                <th className="py-2 px-4 hidden md:table-cell">Date</th>
-                <th className="py-2 px-4">Items</th>
+                <th className="py-2 px-4 hidden md:table-cell">Factura</th>
+                <th className="py-2 px-4">Cliente</th>
+                <th className="py-2 px-4 hidden md:table-cell">Fecha</th>
+                <th className="py-2 px-4">Productos</th>
                 <th className="py-2 px-4">Total</th>
-                <th className="py-2 px-4 hidden lg:table-cell">Payment</th>
-                <th className="py-2 px-4">Status</th>
-                <th className="py-2 px-4">Actions</th>
+                <th className="py-2 px-4 hidden lg:table-cell">Pago</th>
+                <th className="py-2 px-4">Estado</th>
+                <th className="py-2 px-4">Acciones</th>
               </tr>
             </thead>
             <tbody className="border-t border-gray-200">
@@ -85,7 +85,7 @@ export default function SaleTable({
                     colSpan={8}
                     className="py-8 text-center text-gray-500 italic"
                   >
-                    No sales found matching filters.
+                    No se encontraron ventas que coincidan con los filtros.
                   </td>
                 </tr>
               )}
