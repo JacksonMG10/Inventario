@@ -1,64 +1,58 @@
 /**
- * Formats a number or string into Colombian Peso currency format.
- * Returns "$ 0" if the input is invalid or NaN.
+ * Formatea un número o string en pesos colombianos (COP) sin decimales.
+ * Retorna "$ 0" si la entrada no es válida o no es finita.
  */
 export function formatCurrency(amount: number | string): string {
   const numericAmount =
-    typeof amount === "string" ? parseFloat(amount) : amount;
+    typeof amount === "string" ? Number(amount.replace(/[^\d.-]/g, "")) : amount;
 
-  if (isNaN(numericAmount)) {
+  if (typeof numericAmount !== "number" || !Number.isFinite(numericAmount)) {
     return "$ 0";
   }
 
-  const formatter = new Intl.NumberFormat("es-CO", {
+  return new Intl.NumberFormat("es-CO", {
     style: "currency",
     currency: "COP",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  });
-
-  return formatter.format(numericAmount);
+  }).format(numericAmount);
 }
 
 /**
- * Formats a large number into a compact Colombian Peso string.
- * Useful for dashboards or charts where space is limited.
+ * Formatea un monto grande en COP compacto (útil para tarjetas o gráficos).
  */
 export function formatCurrencyShort(amount: number | string): string {
   const numericAmount =
-    typeof amount === "string" ? parseFloat(amount) : amount;
+    typeof amount === "string" ? Number(amount.replace(/[^\d.-]/g, "")) : amount;
 
-  if (isNaN(numericAmount)) {
+  if (typeof numericAmount !== "number" || !Number.isFinite(numericAmount)) {
     return "$ 0";
   }
 
-  const formatter = new Intl.NumberFormat("es-CO", {
+  return new Intl.NumberFormat("es-CO", {
     style: "currency",
     currency: "COP",
     notation: "compact",
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  });
-
-  return formatter.format(numericAmount);
+  }).format(numericAmount);
 }
 
 /**
- * Sanitizes a phone number string for database storage.
- * Removes symbols and standardizes the prefix to '57' (Colombia).
+ * Normaliza un teléfono para almacenamiento en base de datos (prefijo 57 para Colombia).
  */
 export function sanitizePhoneNumber(phone: string): string {
   if (!phone) return "";
 
-  const cleaned = phone.replace(/[()\s-]/g, "");
+  let cleaned = phone.replace(/\D/g, "");
+  if (!cleaned) return "";
 
-  if (cleaned.startsWith("+")) {
-    return cleaned.substring(1);
+  if (cleaned.startsWith("0057")) {
+    cleaned = cleaned.slice(2);
   }
 
-  // Celulares en Colombia suelen empezar por 3 y tener 10 dígitos
   if (cleaned.startsWith("3") && cleaned.length === 10) {
-    return "57" + cleaned;
+    return `57${cleaned}`;
   }
 
   if (cleaned.startsWith("57")) {
@@ -69,59 +63,61 @@ export function sanitizePhoneNumber(phone: string): string {
 }
 
 /**
- * Formats a stored phone number for UI display with international prefixes.
- * Handles specific formatting for Colombia (+57) and US (+1).
+ * Formatea un teléfono almacenado para mostrar en la UI (+57 para Colombia, +1 para EE. UU.).
  */
 export function formatDisplayPhoneNumber(
-  phone: string | number | null
+  phone: string | number | null | undefined
 ): string {
-  const phoneStr = String(phone || "");
+  const digits = String(phone ?? "").replace(/\D/g, "");
+  if (!digits) return "-";
 
-  if (phoneStr.startsWith("57")) {
-    return `+57 ${phoneStr.substring(2)}`;
+  if (digits.startsWith("57") && digits.length >= 12) {
+    const local = digits.slice(2);
+    return `+57 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
   }
 
-  if (phoneStr.startsWith("1") && phoneStr.length === 11) {
-    return `+1 (${phoneStr.substring(1, 4)}) ${phoneStr.substring(
-      4,
-      7
-    )}-${phoneStr.substring(7)}`;
+  if (digits.startsWith("1") && digits.length === 11) {
+    return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
   }
 
-  return `+${phoneStr}`;
+  return `+${digits}`;
 }
 
 /**
- * Ensures a URL string has a valid protocol prefix.
- * Defaults to "https://" if no protocol is present.
+ * Asegura que una URL tenga protocolo http:// o https://.
  */
-export function formatPurchaseLink(url: string | null): string {
+export function formatPurchaseLink(url: string | null | undefined): string {
   if (!url) return "#";
 
-  if (url.startsWith("http://") || url.startsWith("https://")) {
-    return url;
+  const trimmed = url.trim();
+  if (!trimmed) return "#";
+
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
   }
 
-  return `https://${url}`;
+  return `https://${trimmed}`;
 }
 
 /**
- * Converts an international phone number format back to the local Colombian format.
- * Example: "573001234567" -> "3001234567"
+ * Convierte un teléfono internacional de Colombia a formato local de 10 dígitos.
+ * Ejemplo: "573001234567" -> "3001234567"
  */
-export function formatToLocalPhone(phone: string | number | null): string {
-  const phoneStr = String(phone || "");
+export function formatToLocalPhone(
+  phone: string | number | null | undefined
+): string {
+  const digits = String(phone ?? "").replace(/\D/g, "");
+  if (!digits) return "";
 
-  if (phoneStr.startsWith("57")) {
-    return phoneStr.substring(2);
+  if (digits.startsWith("57") && digits.length > 10) {
+    return digits.slice(2);
   }
 
-  return phoneStr;
+  return digits;
 }
 
 /**
- * Formats a raw numeric string input into a human-readable number with separators.
- * Strips non-digit characters before formatting.
+ * Formatea una cadena numérica con separadores de miles en es-CO.
  */
 export function formatNumber(value: string): string {
   const rawValue = value.replace(/\D/g, "");
@@ -130,8 +126,7 @@ export function formatNumber(value: string): string {
 }
 
 /**
- * Extracts the "YYYY-MM-DD" date part from an ISO date string.
- * This format is required for HTML <input type="date"> values.
+ * Extrae "YYYY-MM-DD" para inputs de tipo date.
  */
 export function formatDateForInput(
   dateString: string | null | undefined
@@ -141,7 +136,7 @@ export function formatDateForInput(
 }
 
 /**
- * Determines the label and text color class based on stock quantity.
+ * Etiqueta y color según cantidad de stock.
  */
 export function getStockStatus(stock: number): {
   label: string;
@@ -153,7 +148,7 @@ export function getStockStatus(stock: number): {
 }
 
 /**
- * Returns the appropriate Tailwind CSS text color class based on the order status.
+ * Clase de color según estado de orden.
  */
 export function getOrderStatus(status: string): string {
   if (status === "Completed") return "text-green-600";
@@ -162,7 +157,7 @@ export function getOrderStatus(status: string): string {
 }
 
 /**
- * Converts an internal entity type string into a human-readable display label.
+ * Etiqueta legible para entidades internas.
  */
 export function getTypeLabel(type: string): string {
   const labels: Record<string, string> = {
@@ -177,12 +172,13 @@ export function getTypeLabel(type: string): string {
 }
 
 /**
- * Returns the appropriate Tailwind CSS class names for a status badge.
+ * Clases Tailwind para badges de estado.
  */
 export function getStatusColor(status: string): string {
   const styles: Record<string, string> = {
     Completed: "bg-green-100 text-green-700",
     Paid: "bg-green-100 text-green-700",
+    Debt: "bg-red-100 text-red-700",
     Pending: "bg-orange-100 text-orange-700",
     Shipped: "bg-blue-100 text-blue-700",
     Processing: "bg-blue-100 text-blue-700",
@@ -193,8 +189,23 @@ export function getStatusColor(status: string): string {
   return styles[status] || "bg-gray-100 text-gray-600";
 }
 
+function parseDateSafe(date: string | Date): Date {
+  if (date instanceof Date) return date;
+
+  // Evita el desfase UTC -> -05 en fechas "YYYY-MM-DD"
+  const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date.trim());
+  if (dateOnlyMatch) {
+    const year = Number(dateOnlyMatch[1]);
+    const month = Number(dateOnlyMatch[2]) - 1;
+    const day = Number(dateOnlyMatch[3]);
+    return new Date(year, month, day);
+  }
+
+  return new Date(date);
+}
+
 /**
- * Formats a date string or object into a standardized human-readable string in Spanish (Colombia).
+ * Formatea una fecha en español de Colombia (es-CO).
  */
 export function formatDate(
   date: string | Date | null | undefined,
@@ -202,14 +213,14 @@ export function formatDate(
 ): string {
   if (!date) return "-";
 
-  const d = new Date(date);
-
-  if (isNaN(d.getTime())) return "Fecha inválida";
+  const d = parseDateSafe(date);
+  if (Number.isNaN(d.getTime())) return "Fecha inválida";
 
   const options: Intl.DateTimeFormatOptions = {
     day: "2-digit",
     month: "short",
     year: "numeric",
+    timeZone: "America/Bogota",
   };
 
   if (includeTime) {
