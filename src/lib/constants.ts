@@ -21,37 +21,37 @@ export interface NavLink {
 export const MAIN_NAV_LINKS: NavLink[] = [
   {
     href: "/dashboard",
-    label: "Dashboard",
+    label: "Inicio",
     icon: DashboardIcon,
   },
   {
     href: "/sales",
-    label: "Sales",
+    label: "Ventas",
     icon: OrdersIcon,
   },
   {
     href: "/inventory",
-    label: "Inventory",
+    label: "Inventario",
     icon: InventoryIcon,
   },
   {
     href: "/orders",
-    label: "Orders",
+    label: "Pedidos",
     icon: OrdersIcon,
   },
   {
     href: "/customers",
-    label: "Customers",
+    label: "Clientes",
     icon: SuppliersIcon,
   },
   {
     href: "/suppliers",
-    label: "Suppliers",
+    label: "Proveedores",
     icon: SuppliersIcon,
   },
   {
     href: "/reports",
-    label: "Reports",
+    label: "Reportes",
     icon: ReportsIcon,
   },
 ];
@@ -59,32 +59,34 @@ export const MAIN_NAV_LINKS: NavLink[] = [
 export const FOOTER_NAV_LINKS: NavLink[] = [
   {
     href: "/settings",
-    label: "Settings",
+    label: "Configuración",
     icon: SettingsIcon,
   },
 ];
 
 export const PAYMENT_METHODS = [
-  { label: "Cash", value: "Cash" },
-  { label: "Transfer", value: "Transfer" },
-  { label: "QRIS", value: "QRIS" },
+  { label: "Efectivo", value: "Cash" },
+  { label: "Transferencia / Bancolombia / PSE", value: "Transfer" },
+  { label: "Nequi", value: "Nequi" },
+  { label: "Daviplata", value: "Daviplata" },
+  { label: "Tarjeta", value: "Card" },
 ];
 
 export const PAYMENT_STATUSES = [
-  { label: "Paid", value: "Paid" },
-  { label: "Debt", value: "Debt" },
+  { label: "Pagado", value: "Paid" },
+  { label: "Fiado / Pendiente", value: "Debt" },
 ];
 
 export const ORDER_STATUSES = [
-  { label: "Pending", value: "Pending" },
-  { label: "Shipped", value: "Shipped" },
-  { label: "Completed", value: "Completed" },
+  { label: "Pendiente", value: "Pending" },
+  { label: "Enviado", value: "Shipped" },
+  { label: "Completado", value: "Completed" },
 ];
 
 export const PRODUCT_CATEGORIES = [
-  { label: "Electronics", value: "electronics" },
-  { label: "Clothing", value: "clothing" },
-  { label: "Home & Furniture", value: "home" },
-  { label: "Beauty & Health", value: "beauty" },
-  { label: "Sports & Outdoors", value: "sports" },
+  { label: "Electrónica", value: "electronics" },
+  { label: "Ropa y calzado", value: "clothing" },
+  { label: "Hogar y muebles", value: "home" },
+  { label: "Belleza y salud", value: "beauty" },
+  { label: "Deportes y aire libre", value: "sports" },
 ];
