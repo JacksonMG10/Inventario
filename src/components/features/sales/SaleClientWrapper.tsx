@@ -9,12 +9,12 @@ import { ProductOption, CustomerOption } from "@/lib/types";
 import { PAYMENT_METHODS, PAYMENT_STATUSES } from "@/lib/constants";
 
 const statusOptions: DropdownOption[] = [
-  { label: "All Status", value: null },
+  { label: "Todos los estados", value: null },
   ...PAYMENT_STATUSES,
 ];
 
 const methodOptions: DropdownOption[] = [
-  { label: "All Methods", value: null },
+  { label: "Todos los métodos", value: null },
   ...PAYMENT_METHODS,
 ];
 
@@ -36,7 +36,7 @@ export default function SaleClientWrapper({
   return (
     <div className="bg-white shadow-md p-4 rounded-md">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
-        <h1 className="text-lg tracking-wide">Sales Transactions</h1>
+        <h1 className="text-lg tracking-wide">Transacciones de venta</h1>
 
         <div className="flex flex-wrap gap-3 items-center">
           <AddSale
@@ -45,13 +45,13 @@ export default function SaleClientWrapper({
             onSaleChange={triggerRefresh}
           />
           <FilterDropdown
-            label="Status"
+            label="Estado"
             icon={<FilterIcon className="w-4 h-4 text-gray-600" />}
             options={statusOptions}
             onSelectFilter={setStatusFilter}
           />
           <FilterDropdown
-            label="Method"
+            label="Método"
             icon={<FilterIcon className="w-4 h-4 text-gray-600" />}
             options={methodOptions}
             onSelectFilter={setMethodFilter}
