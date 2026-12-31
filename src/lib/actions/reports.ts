@@ -13,8 +13,21 @@ export async function getReportData(
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const formattedEndDate = new Date(endDate);
-  formattedEndDate.setHours(23, 59, 59, 999);
+  const parsedEndDate = new Date(endDate);
+  if (Number.isNaN(parsedEndDate.getTime())) {
+    console.error("Fecha final inválida para el reporte:", endDate);
+    return null;
+  }
+
+  const formattedEndDate = new Date(
+    parsedEndDate.getFullYear(),
+    parsedEndDate.getMonth(),
+    parsedEndDate.getDate(),
+    23,
+    59,
+    59,
+    999
+  );
 
   const { data, error } = await supabase.rpc("get_financial_report_data", {
     p_user_id: user.id,
@@ -23,7 +36,10 @@ export async function getReportData(
   });
 
   if (error) {
-    console.error("Error fetching report data (RPC):", error.message);
+    console.error(
+      "Error al obtener los datos del reporte (RPC):",
+      error.message
+    );
     return null;
   }
 
