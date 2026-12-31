@@ -14,16 +14,15 @@ export async function createClientServer(rememberMe = false) {
         },
         setAll(cookiesToSet) {
           try {
-             cookiesToSet.forEach(({ name, value, options }) =>
+            cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, {
                 ...options,
-                maxAge: rememberMe ? 60 * 60 * 24 * 30 : undefined,
+                ...(rememberMe ? { maxAge: 60 * 60 * 24 * 30 } : {}),
               })
             );
           } catch {
-            // The `setAll` method was called from a Server Component.
-            // This can be ignored if you have middleware refreshing
-            // user sessions.
+            // `setAll` puede ejecutarse desde un Server Component;
+            // se ignora si el middleware refresca la sesión.
           }
         },
       },
