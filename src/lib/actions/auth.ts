@@ -21,7 +21,7 @@ export async function login(
   });
 
   if (error) {
-    return { success: "", error: "Invalid email or password." };
+    return { success: "", error: "Correo electrónico o contraseña inválidos." };
   }
 
   revalidatePath("/dashboard", "layout");
@@ -39,7 +39,7 @@ export async function signup(
   const display_name = formData.get("display_name") as string;
 
   if (!email || !password || !display_name) {
-    return { success: "", error: "All fields are required." };
+    return { success: "", error: "Todos los campos son obligatorios." };
   }
 
   const { data: existingUser } = await supabase
@@ -51,7 +51,7 @@ export async function signup(
   if (existingUser) {
     return {
       success: "",
-      error: "Email is already registered. Please use another email.",
+      error: "El correo electrónico ya está registrado. Usa otro correo.",
     };
   }
 
@@ -73,11 +73,15 @@ export async function signup(
   ]);
 
   if (dbError) {
-    return { success: "", error: "Error saving user to database." };
+    return {
+      success: "",
+      error: "Error al guardar el usuario en la base de datos.",
+    };
   }
 
   return {
-    success: "Account created successfully! Please check your email to verify.",
+    success:
+      "¡Cuenta creada con éxito! Revisa tu correo electrónico para verificarla.",
     error: "",
   };
 }
@@ -101,14 +105,14 @@ export async function resetPasswordEmail(
   if (typeof email !== "string" || !email) {
     return {
       success: "",
-      error: "Email is required.",
+      error: "El correo electrónico es obligatorio.",
     };
   }
 
   const { error } = await supabase.auth.resetPasswordForEmail(email);
 
   if (error) {
-    console.error("Supabase reset error:", error);
+    console.error("Error al restablecer contraseña en Supabase:", error);
     return {
       success: "",
       error: error.message,
@@ -116,7 +120,8 @@ export async function resetPasswordEmail(
   }
 
   return {
-    success: "Password reset link sent! Check your email inbox.",
+    success:
+      "Se envió el enlace para restablecer la contraseña. Revisa tu bandeja de entrada.",
     error: "",
   };
 }
@@ -138,7 +143,7 @@ export async function updatePasswordEmail(
   if (!token_hash || type !== "recovery") {
     return {
       success: "",
-      error: "Invalid or missing token.",
+      error: "Token inválido o faltante.",
     };
   }
 
@@ -150,7 +155,7 @@ export async function updatePasswordEmail(
   if (verifyError) {
     return {
       success: "",
-      error: "Invalid or expired reset link.",
+      error: "El enlace de recuperación es inválido o ha expirado.",
     };
   }
 
@@ -158,7 +163,7 @@ export async function updatePasswordEmail(
   if (!password) {
     return {
       success: "",
-      error: "Password is required.",
+      error: "La contraseña es obligatoria.",
     };
   }
 
@@ -172,7 +177,8 @@ export async function updatePasswordEmail(
   }
 
   return {
-    success: "Password updated successfully! Please log in again.",
+    success:
+      "¡Contraseña actualizada con éxito! Inicia sesión nuevamente.",
     error: "",
   };
 }
@@ -188,15 +194,21 @@ export async function updatePasswordSettings(
   const confirmPassword = formData.get("confirm_password") as string;
 
   if (!currentPassword || !newPassword || !confirmPassword) {
-    return {  success: false, message: "All fields are required." };
+    return { success: false, message: "Todos los campos son obligatorios." };
   }
 
   if (newPassword !== confirmPassword) {
-    return { success: false, message: "New passwords do not match." };
+    return {
+      success: false,
+      message: "Las contraseñas nuevas no coinciden.",
+    };
   }
 
   if (newPassword.length < 6) {
-    return { success:false, message: "Password must be at least 6 characters." };
+    return {
+      success: false,
+      message: "La contraseña debe tener al menos 6 caracteres.",
+    };
   }
 
   const {
@@ -204,7 +216,7 @@ export async function updatePasswordSettings(
   } = await supabase.auth.getUser();
 
   if (!user || !user.email) {
-    return { success: false, message: "User not authenticated." };
+    return { success: false, message: "Usuario no autenticado." };
   }
 
   const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -213,7 +225,7 @@ export async function updatePasswordSettings(
   });
 
   if (signInError) {
-    return { success: false, message: "Current password is incorrect." };
+    return { success: false, message: "La contraseña actual es incorrecta." };
   }
 
   const { error: updateError } = await supabase.auth.updateUser({
@@ -225,5 +237,5 @@ export async function updatePasswordSettings(
   }
 
   revalidatePath("/settings");
-  return { success: true, message: "Password updated successfully!" };
+  return { success: true, message: "¡Contraseña actualizada con éxito!" };
 }
