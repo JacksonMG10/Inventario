@@ -28,6 +28,13 @@ import { PAYMENT_METHODS, PAYMENT_STATUSES } from "@/lib/constants";
 
 const initialState: FormState = { success: false, message: "" };
 
+function toInputDateString(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 interface AddSaleProps {
   products: ProductOption[];
   customers: CustomerOption[];
@@ -50,8 +57,8 @@ export default function AddSale({
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(
     "1"
   );
-  const [saleDate, setSaleDate] = useState(
-    new Date().toISOString().split("T")[0]
+  const [saleDate, setSaleDate] = useState(() =>
+    toInputDateString(new Date())
   );
 
   const [paymentMethod, setPaymentMethod] = useState("Cash");
@@ -78,7 +85,7 @@ export default function AddSale({
   const productOptions = (products || []).map((p) => ({
     id: String(p.id),
     main_text: p.product_name,
-    secondary_text: `Type: ${p.product_type} | Stok: ${
+    secondary_text: `Tipo: ${p.product_type} | Stock: ${
       p.amount_stock
     } | ${formatCurrency(p.sell_price)}`,
   }));
@@ -94,7 +101,7 @@ export default function AddSale({
     setPaymentStatus("Paid");
     setPaymentMethod("Cash");
     setSelectedCustomerId("1");
-    setSaleDate(new Date().toISOString().split("T")[0]);
+    setSaleDate(toInputDateString(new Date()));
 
     setTempProductId(null);
     setTempQty("1");
@@ -129,17 +136,18 @@ export default function AddSale({
   };
 
   const handleAddItem = () => {
-    if (!tempProductId) return alert("Select a product");
-    const qty = parseInt(tempQty);
+    if (!tempProductId) return alert("Selecciona un producto");
+    const qty = parseInt(tempQty, 10);
     const price = parseFloat(tempPrice);
 
     const product = products.find((p) => String(p.id) === tempProductId);
 
-    if (!product || qty <= 0) return alert("Invalid product or quantity");
+    if (!product || qty <= 0)
+      return alert("Producto o cantidad no válidos");
     if (qty > product.amount_stock)
-      return alert(`Stok tidak cukup! Sisa: ${product.amount_stock}`);
+      return alert(`Stock insuficiente. Disponible: ${product.amount_stock}`);
 
-    if (isNaN(price) || price < 0) return alert("Invalid price");
+    if (isNaN(price) || price < 0) return alert("Precio no válido");
 
     setItems([
       ...items,
@@ -169,17 +177,17 @@ export default function AddSale({
         onClick={() => setShowForm(true)}
         className="text-xs sm:text-base"
       >
-        Add Sale
+        Agregar venta
       </Button>
 
       <Modal
         isOpen={showForm}
         onClose={handleDiscard}
-        title="New Sales Transaction"
+        title="Nueva transacción de venta"
         footer={
           <>
             <Button type="button" variant="secondary" onClick={handleDiscard}>
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="submit"
@@ -187,8 +195,8 @@ export default function AddSale({
               disabled={isPending || items.length === 0}
             >
               {isPending
-                ? "Processing..."
-                : `Charge ${formatCurrency(totalAmount)}`}
+                ? "Procesando..."
+                : `Cobrar ${formatCurrency(totalAmount)}`}
             </Button>
           </>
         }
@@ -201,17 +209,17 @@ export default function AddSale({
         >
           <input type="hidden" name="items" value={JSON.stringify(items)} />
           <SearchableSelect
-            label="Customer"
+            label="Cliente"
             name="customer_id"
             options={customerOptions}
             onSelect={setSelectedCustomerId}
             value={selectedCustomerId}
-            placeholder="Select Customer..."
+            placeholder="Seleccionar cliente..."
             disabled={isHeaderLocked}
             required
           />
           <LabeledInput
-            label="Date"
+            label="Fecha"
             id="sale_date"
             name="sale_date"
             type="date"
@@ -226,7 +234,7 @@ export default function AddSale({
             required
           />
           <LabeledSelect
-            label="Payment Method"
+            label="Método de pago"
             id="payment_method"
             name="payment_method"
             value={paymentMethod}
@@ -246,7 +254,7 @@ export default function AddSale({
           </LabeledSelect>
 
           <LabeledSelect
-            label="Payment Status"
+            label="Estado del pago"
             id="payment_status"
             name="payment_status"
             value={paymentStatus}
@@ -267,33 +275,33 @@ export default function AddSale({
 
           {isHeaderLocked && (
             <p className="text-xs text-center text-gray-500 -mt-2">
-              (Remove all items to change customer or date)
+              (Elimina todos los productos para cambiar el cliente o la fecha)
             </p>
           )}
 
           <div className="border-t pt-4">
-            <h3 className="font-semibold text-lg mb-2">Sale Items</h3>
+            <h3 className="font-semibold text-lg mb-2">Productos de la venta</h3>
             <div
               className={`flex flex-col gap-2 p-2 border rounded-md bg-gray-50 ${
                 isItemFormDisabled ? "opacity-50 cursor-not-allowed" : ""
               }`}
             >
               <SearchableSelect
-                label="Product"
+                label="Producto"
                 name="temp_product"
                 options={productOptions}
                 onSelect={handleProductSelect}
                 value={tempProductId}
                 placeholder={
                   isItemFormDisabled
-                    ? "Fill header details first..."
-                    : "Search Product..."
+                    ? "Completa los datos iniciales primero..."
+                    : "Buscar producto..."
                 }
                 key={itemFormKey}
                 disabled={isItemFormDisabled}
               />
               <LabeledInput
-                label="Price"
+                label="Precio"
                 id="temp_price"
                 type="number"
                 min={0}
@@ -302,7 +310,7 @@ export default function AddSale({
                 disabled={isItemFormDisabled}
               />
               <LabeledInput
-                label="Quantity"
+                label="Cantidad"
                 id="temp_qty"
                 type="number"
                 min={1}
@@ -316,7 +324,7 @@ export default function AddSale({
                 onClick={handleAddItem}
                 disabled={isItemFormDisabled}
               >
-                Add Item
+                Agregar producto
               </Button>
             </div>
           </div>
@@ -330,7 +338,7 @@ export default function AddSale({
                 <div className="flex flex-col">
                   <span className="font-medium">{item.product_name}</span>
                   <span className="text-xs text-gray-500">
-                    Qty: {item.quantity} x {formatCurrency(item.sell_price)}
+                    Cant.: {item.quantity} x {formatCurrency(item.sell_price)}
                   </span>
                 </div>
 
@@ -350,7 +358,7 @@ export default function AddSale({
             ))}
             {items.length === 0 && (
               <li className="text-center text-gray-400 text-sm py-4 italic">
-                No items added yet.
+                Aún no se han agregado productos.
               </li>
             )}
           </ul>
