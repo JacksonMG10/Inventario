@@ -43,7 +43,7 @@ export default function CustomerRow({
         setIsCopied(false);
       }, 2000);
     } else {
-      alert("Failed to copy phone number.");
+      alert("No se pudo copiar el número de teléfono.");
     }
   };
 
@@ -58,7 +58,7 @@ export default function CustomerRow({
       const result = await updateCustomer(null, formData);
       if (result.success) {
         setIsEditing(false);
-        alert("Customer updated!");
+        alert("¡Cliente actualizado!");
         onOrderChange();
       } else {
         alert(result.message);
@@ -67,12 +67,12 @@ export default function CustomerRow({
   };
 
   const handleDelete = () => {
-    if (!confirm("Are you sure? This will delete the customer.")) return;
+    if (!confirm("¿Estás seguro? Esto eliminará al cliente.")) return;
 
     startTransition(async () => {
       const result = await deleteCustomer(customer.id);
       if (result.success) {
-        alert("Customer deleted!");
+        alert("¡Cliente eliminado!");
         onOrderChange();
       } else {
         alert(result.message);
@@ -113,12 +113,12 @@ export default function CustomerRow({
       <td className="py-2 px-4 cursor-pointer" onClick={handleCopyPhone}>
         {isEditing ? (
           <input
-            type="number"
+            type="tel"
             value={editData.contact_number}
             onChange={(e) =>
               setEditData({ ...editData, contact_number: e.target.value })
             }
-            className="border rounded p-1 w-full no-spinner"
+            className="border rounded p-1 w-full"
             disabled={isPending}
           />
         ) : (
@@ -126,9 +126,10 @@ export default function CustomerRow({
             className={`cursor-pointer ${
               isCopied ? "text-green-600 font-bold" : ""
             }`}
+            title="Haz clic para copiar el número"
           >
             {isCopied
-              ? "Copied!"
+              ? "¡Copiado!"
               : formatDisplayPhoneNumber(customer.contact_number)}
           </span>
         )}
@@ -143,6 +144,7 @@ export default function CustomerRow({
                 onClick={handleSave}
                 disabled={isPending}
                 className="p-1 text-xs"
+                title="Guardar"
               >
                 <SaveIcon className="w-4 h-4" />
               </Button>
@@ -152,6 +154,7 @@ export default function CustomerRow({
                 onClick={() => setIsEditing(false)}
                 disabled={isPending}
                 className="p-1 text-xs"
+                title="Cancelar"
               >
                 <CloseIcon className="w-4 h-4" />
               </Button>
@@ -163,6 +166,7 @@ export default function CustomerRow({
                 variant="secondary"
                 onClick={() => setIsEditing(true)}
                 className="p-1 text-xs"
+                title="Editar"
               >
                 <EditIcon className="w-4 h-4" />
               </Button>
@@ -171,6 +175,7 @@ export default function CustomerRow({
                 variant="secondary"
                 onClick={handleDelete}
                 className="p-1 text-xs text-red-500"
+                title="Eliminar"
               >
                 <DeleteIcon className="w-4 h-4" />
               </Button>
