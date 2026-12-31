@@ -17,9 +17,7 @@ export async function insertOrder(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, message: "Not authenticated" };
-
-  console.log(formData.get("supplier_id"));
+  if (!user) return { success: false, message: "Usuario no autenticado." };
 
   const supplier_id = Number(formData.get("supplier_id"));
   const status = formData.get("status") as string;
@@ -30,22 +28,24 @@ export async function insertOrder(
 
   let items: OrderItem[];
   try {
-    items = JSON.parse(itemsJSON).map((item: OrderItemState) => ({
-      product_id: parseInt(item.product_id, 10),
-      quantity: parseInt(item.quantity, 10),
-      cost_per_item: parseFloat(item.cost_per_item),
+    const parsed = JSON.parse(itemsJSON);
+    if (!Array.isArray(parsed)) {
+      return { success: false, message: "Los ítems de la orden son inválidos." };
+    }
+    items = parsed.map((item: OrderItemState) => ({
+      product_id: Number.parseInt(item.product_id, 10),
+      quantity: Number.parseInt(item.quantity, 10),
+      cost_per_item: Number.parseFloat(item.cost_per_item),
     }));
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err: unknown) {
-    return { success: false, message: "Invalid order items." };
+    return { success: false, message: "Los ítems de la orden son inválidos." };
   }
 
   const total_cost = items.reduce(
     (acc, item) => acc + item.quantity * item.cost_per_item,
     0
   );
-
-  console.log(supplier_id);
 
   const { data: newOrderId, error } = await supabase.rpc(
     "create_new_purchase_order",
@@ -60,10 +60,10 @@ export async function insertOrder(
   );
 
   if (error) {
-    console.error("RPC Error:", error.message);
+    console.error("Error RPC (create_new_purchase_order):", error.message);
     return {
       success: false,
-      message: `Failed to create order: ${error.message}`,
+      message: `No se pudo crear la orden: ${error.message}`,
     };
   }
 
@@ -71,7 +71,7 @@ export async function insertOrder(
   revalidatePath("/inventory");
   return {
     success: true,
-    message: `Order #${newOrderId} created successfully!`,
+    message: `¡Orden #${newOrderId} creada con éxito!`,
   };
 }
 
@@ -86,7 +86,7 @@ export async function updateOrder(
   const newDate = formData.get("expected_delivery_date") as string;
 
   if (!id || !newStatus) {
-    return { success: false, message: "Invalid data." };
+    return { success: false, message: "Datos inválidos." };
   }
 
   if (newStatus === "Completed") {
@@ -95,7 +95,10 @@ export async function updateOrder(
     });
 
     if (rpcError) {
-      console.error("RPC Error (complete_purchase_order):", rpcError.message);
+      console.error(
+        "Error RPC (complete_purchase_order):",
+        rpcError.message
+      );
       return { success: false, message: rpcError.message };
     }
   } else {
@@ -107,14 +110,14 @@ export async function updateOrder(
       })
       .eq("id", id);
     if (error) {
-      console.error("Update Error:", error.message);
+      console.error("Error al actualizar orden:", error.message);
       return { success: false, message: error.message };
     }
   }
 
   revalidatePath("/orders");
   revalidatePath("/inventory");
-  return { success: true, message: "Order updated successfully!" };
+  return { success: true, message: "¡Orden actualizada con éxito!" };
 }
 
 export async function deleteOrder(orderId: number): Promise<FormState> {
@@ -127,11 +130,14 @@ export async function deleteOrder(orderId: number): Promise<FormState> {
     .single();
 
   if (fetchError) {
-    return { success: false, message: "Could not find the order." };
+    return { success: false, message: "No se pudo encontrar la orden." };
   }
 
   if (order.status === "Completed") {
-    return { success: false, message: "Cannot delete a completed order." };
+    return {
+      success: false,
+      message: "No se puede eliminar una orden completada.",
+    };
   }
 
   const { error: deleteError } = await supabase
@@ -140,12 +146,12 @@ export async function deleteOrder(orderId: number): Promise<FormState> {
     .eq("id", orderId);
 
   if (deleteError) {
-    console.error("Delete Error:", deleteError.message);
+    console.error("Error al eliminar orden:", deleteError.message);
     return { success: false, message: deleteError.message };
   }
 
   revalidatePath("/orders");
-  return { success: true, message: "Order deleted successfully." };
+  return { success: true, message: "Orden eliminada con éxito." };
 }
 
 export async function getOverallOrderStats(): Promise<OrderStatsData | null> {
@@ -165,7 +171,10 @@ export async function getOverallOrderStats(): Promise<OrderStatsData | null> {
     .single();
 
   if (error) {
-    console.error("Error fetching order stats (RPC):", error.message);
+    console.error(
+      "Error al obtener estadísticas de órdenes (RPC):",
+      error.message
+    );
     return null;
   }
 
@@ -204,6 +213,7 @@ export async function getPaginatedOrders(
     .order("expected_delivery_date", { ascending: false });
 
   if (filter === "All") {
+    // Sin filtro adicional de estado
   } else if (filter) {
     query = query.eq("status", filter);
   } else {
@@ -217,7 +227,7 @@ export async function getPaginatedOrders(
   const { data, error, count } = await query;
 
   if (error) {
-    console.error("Error fetching orders:", error.message);
+    console.error("Error al obtener órdenes:", error.message);
     throw error;
   }
 
