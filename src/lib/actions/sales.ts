@@ -12,7 +12,7 @@ export async function insertSale(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { success: false, message: "Not authenticated" };
+  if (!user) return { success: false, message: "Usuario no autenticado." };
 
   const customer_id = Number(formData.get("customer_id")) || 1;
   const payment_method = formData.get("payment_method") as string;
@@ -23,15 +23,39 @@ export async function insertSale(
 
   let items: { product_id: number; quantity: number }[];
   try {
-    items = JSON.parse(itemsJSON).map((item: SaleItemState) => ({
-      product_id: parseInt(item.product_id, 10),
-      quantity: parseInt(item.quantity, 10),
+    const parsed = JSON.parse(itemsJSON);
+    if (!Array.isArray(parsed)) {
+      return {
+        success: false,
+        message: "Los datos de los ítems son inválidos.",
+      };
+    }
+
+    items = parsed.map((item: SaleItemState) => ({
+      product_id: Number.parseInt(String(item.product_id), 10),
+      quantity: Number.parseInt(String(item.quantity), 10),
     }));
-    if (items.length === 0)
-      return { success: false, message: "Cart is empty." };
+
+    if (items.length === 0) {
+      return { success: false, message: "El carrito está vacío." };
+    }
+
+    if (
+      items.some(
+        (item) =>
+          Number.isNaN(item.product_id) ||
+          Number.isNaN(item.quantity) ||
+          item.quantity <= 0
+      )
+    ) {
+      return {
+        success: false,
+        message: "Los datos de los ítems son inválidos.",
+      };
+    }
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err) {
-    return { success: false, message: "Invalid items data." };
+    return { success: false, message: "Los datos de los ítems son inválidos." };
   }
 
   const { error } = await supabase.rpc("create_new_sale", {
@@ -45,13 +69,13 @@ export async function insertSale(
   });
 
   if (error) {
-    console.error("Sale RPC Error:", error.message);
+    console.error("Error RPC de venta:", error.message);
     return { success: false, message: error.message };
   }
 
   revalidatePath("/sales");
   revalidatePath("/inventory");
-  return { success: true, message: "Sale recorded successfully!" };
+  return { success: true, message: "¡Venta registrada con éxito!" };
 }
 
 export async function updateSale(
@@ -65,7 +89,7 @@ export async function updateSale(
   const sale_date = formData.get("sale_date") as string;
 
   if (!id) {
-    return { success: false, message: "Invalid Sale ID." };
+    return { success: false, message: "ID de venta inválido." };
   }
 
   const { error } = await supabase
@@ -78,29 +102,32 @@ export async function updateSale(
     .eq("id", id);
 
   if (error) {
-    console.error("Update Sale Error:", error.message);
+    console.error("Error al actualizar venta:", error.message);
     return { success: false, message: error.message };
   }
 
   revalidatePath("/sales");
-  return { success: true, message: "Sale updated successfully." };
+  return { success: true, message: "Venta actualizada con éxito." };
 }
 
 export async function deleteSale(saleId: number): Promise<FormState> {
   const supabase = await createClientServer();
 
-  const { data: sales, error: fetchError } = await supabase
+  const { data: sale, error: fetchError } = await supabase
     .from("sales")
     .select("payment_status")
     .eq("id", saleId)
     .single();
 
-  if (fetchError) {
-    return { success: false, message: "Could not find the sales." };
+  if (fetchError || !sale) {
+    return { success: false, message: "No se pudo encontrar la venta." };
   }
 
-  if (sales.payment_status === "Paid") {
-    return { success: false, message: "Cannot delete a paid sales." };
+  if (sale.payment_status === "Paid") {
+    return {
+      success: false,
+      message: "No se puede eliminar una venta pagada.",
+    };
   }
 
   const { error: deleteError } = await supabase
@@ -109,13 +136,16 @@ export async function deleteSale(saleId: number): Promise<FormState> {
     .eq("id", saleId);
 
   if (deleteError) {
-    console.error("Delete Error:", deleteError.message);
+    console.error("Error al eliminar venta:", deleteError.message);
     return { success: false, message: deleteError.message };
   }
 
   revalidatePath("/sales");
   revalidatePath("/inventory");
-  return { success: true, message: "Sale deleted and stock restored." };
+  return {
+    success: true,
+    message: "Venta eliminada y stock restaurado.",
+  };
 }
 
 export async function getPaginatedSales(
@@ -180,7 +210,10 @@ export async function getOverallSalesStats(): Promise<SalesStatsData | null> {
     .single<SalesStatsData>();
 
   if (error) {
-    console.error("Error fetching sales stats (RPC):", error.message);
+    console.error(
+      "Error al obtener estadísticas de ventas (RPC):",
+      error.message
+    );
     return null;
   }
 
