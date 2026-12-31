@@ -20,7 +20,7 @@ export async function uploadProductImage(file: File): Promise<string | null> {
     });
 
   if (uploadError) {
-    console.error("Image upload failed:", uploadError.message);
+    console.error("Error al subir la imagen:", uploadError.message);
     return null;
   }
 
@@ -40,7 +40,7 @@ export async function insertProduct(
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
-    return { success: false, message: "User not authenticated." };
+    return { success: false, message: "Usuario no autenticado." };
   }
 
   const name = formData.get("product_name") as string;
@@ -61,28 +61,28 @@ export async function insertProduct(
     !priceSellStr ||
     !supplierIDStr
   ) {
-    return { success: false, message: "All fields are required." };
+    return { success: false, message: "Todos los campos son obligatorios." };
   }
 
-  const amount_stock = parseFloat(amountStockStr);
-  const buy_price = parseFloat(priceBuyStr);
-  const sell_price = parseFloat(priceSellStr);
-  const supplier_id = parseInt(supplierIDStr, 10);
+  const amount_stock = Number.parseFloat(amountStockStr);
+  const buy_price = Number.parseFloat(priceBuyStr);
+  const sell_price = Number.parseFloat(priceSellStr);
+  const supplier_id = Number.parseInt(supplierIDStr, 10);
 
   if (
-    isNaN(amount_stock) ||
-    isNaN(buy_price) ||
-    isNaN(sell_price) ||
-    isNaN(supplier_id)
+    Number.isNaN(amount_stock) ||
+    Number.isNaN(buy_price) ||
+    Number.isNaN(sell_price) ||
+    Number.isNaN(supplier_id)
   ) {
-    return { success: false, message: "Invalid number format." };
+    return { success: false, message: "Formato numérico inválido." };
   }
 
   let imageUrl = "";
   if (imageFile && imageFile.size > 0) {
     const uploadedUrl = await uploadProductImage(imageFile);
     if (!uploadedUrl) {
-      return { success: false, message: "Image upload failed." };
+      return { success: false, message: "Error al subir la imagen." };
     }
     imageUrl = uploadedUrl;
   }
@@ -91,21 +91,21 @@ export async function insertProduct(
     product_name: name,
     product_type: type,
     product_category: category,
-    amount_stock: amount_stock,
-    buy_price: buy_price,
-    sell_price: sell_price,
+    amount_stock,
+    buy_price,
+    sell_price,
     product_image: imageUrl,
     user_id: user.id,
-    supplier_id: supplier_id,
+    supplier_id,
   });
 
   if (error) {
-    console.error("Failed to insert product:", error.message);
-    return { success: false, message: "Failed to insert product." };
+    console.error("Error al crear producto:", error.message);
+    return { success: false, message: "No se pudo agregar el producto." };
   }
 
   revalidatePath("/inventory");
-  return { success: true, message: "Product added successfully!" };
+  return { success: true, message: "¡Producto agregado con éxito!" };
 }
 
 export async function updateProduct(
@@ -115,7 +115,9 @@ export async function updateProduct(
   const supabase = await createClientServer();
 
   const id = Number(formData.get("id"));
-  if (isNaN(id)) return { success: false, message: "Invalid Product ID." };
+  if (Number.isNaN(id)) {
+    return { success: false, message: "ID de producto inválido." };
+  }
 
   const { data: oldProduct, error: fetchError } = await supabase
     .from("products")
@@ -124,29 +126,33 @@ export async function updateProduct(
     .single();
 
   if (fetchError) {
-    return { success: false, message: "Product not found." };
+    return { success: false, message: "Producto no encontrado." };
   }
 
   const product_name = formData.get("product_name") as string;
   const product_type = formData.get("product_type") as string;
   const product_category = formData.get("product_category") as string;
-  const buy_price = parseFloat(formData.get("buy_price") as string);
-  const sell_price = parseFloat(formData.get("sell_price") as string);
+  const buy_price = Number.parseFloat(formData.get("buy_price") as string);
+  const sell_price = Number.parseFloat(formData.get("sell_price") as string);
   const imageFile = formData.get("image_file") as File | null;
 
-  let imageUrl = "";
+  let imageUrl = oldProduct.product_image;
+  let uploadedNewImage = false;
+
   if (imageFile && imageFile instanceof File && imageFile.size > 0) {
     const uploadedUrl = await uploadProductImage(imageFile);
     if (!uploadedUrl) {
-      return { success: false, message: "Image upload failed." };
+      return { success: false, message: "Error al subir la imagen." };
     }
     imageUrl = uploadedUrl;
-  } else {
-    imageUrl = oldProduct.product_image;
+    uploadedNewImage = true;
   }
 
   if (!product_name || !product_type || !product_category) {
-    return { success: false, message: "Please fill all required fields." };
+    return {
+      success: false,
+      message: "Por favor completa todos los campos obligatorios.",
+    };
   }
 
   const { error } = await supabase
@@ -162,17 +168,24 @@ export async function updateProduct(
     .eq("id", id);
 
   if (error) {
-    console.error("Update Product Error:", error.message);
-    return { success: false, message: `Update failed: ${error.message}` };
+    console.error("Error al actualizar producto:", error.message);
+    return {
+      success: false,
+      message: `Error al actualizar: ${error.message}`,
+    };
   }
 
-  if (oldProduct.product_image) {
+  if (
+    uploadedNewImage &&
+    oldProduct.product_image &&
+    oldProduct.product_image !== imageUrl
+  ) {
     await deleteProductImage(oldProduct.product_image);
   }
 
   revalidatePath(`/product/${id}`);
   revalidatePath("/inventory");
-  return { success: true, message: "Product updated successfully." };
+  return { success: true, message: "Producto actualizado con éxito." };
 }
 
 export async function deleteProductImage(imageUrl: string): Promise<boolean> {
@@ -187,18 +200,18 @@ export async function deleteProductImage(imageUrl: string): Promise<boolean> {
     const path = imageUrl.split(`/${BUCKET_NAME}/`)[1];
 
     if (!path) {
-      console.error("Invalid image URL path for deletion:", imageUrl);
+      console.error("Ruta de imagen inválida para eliminar:", imageUrl);
       return false;
     }
     const { error } = await supabase.storage.from(BUCKET_NAME).remove([path]);
 
     if (error) {
-      console.error("Error deleting product image:", error.message);
+      console.error("Error al eliminar la imagen del producto:", error.message);
       return false;
     }
     return true;
   } catch (e) {
-    console.error("Error parsing image URL:", e);
+    console.error("Error al analizar la URL de la imagen:", e);
     return false;
   }
 }
@@ -213,7 +226,7 @@ export async function deleteProduct(productId: number): Promise<FormState> {
     .single();
 
   if (fetchError || !product) {
-    return { success: false, message: "Could not find the product." };
+    return { success: false, message: "No se pudo encontrar el producto." };
   }
 
   const { error } = await supabase
@@ -222,8 +235,8 @@ export async function deleteProduct(productId: number): Promise<FormState> {
     .eq("id", productId);
 
   if (error) {
-    console.error("Delete Product Error:", error.message);
-    return { success: false, message: `Delete failed: ${error.message}` };
+    console.error("Error al eliminar producto:", error.message);
+    return { success: false, message: `Error al eliminar: ${error.message}` };
   }
 
   if (product.product_image) {
@@ -231,7 +244,7 @@ export async function deleteProduct(productId: number): Promise<FormState> {
   }
 
   revalidatePath("/inventory");
-  return { success: true, message: "Product deleted." };
+  return { success: true, message: "Producto eliminado." };
 }
 
 export async function getTotalProducts() {
@@ -241,11 +254,10 @@ export async function getTotalProducts() {
     .select("*", { count: "exact", head: true });
 
   if (error) {
-    console.error("Error fetching total products: ", error.message);
+    console.error("Error al obtener el total de productos:", error.message);
     return null;
-  } else {
-    return { count };
   }
+  return { count };
 }
 
 export async function getTotalCategoryProducts() {
@@ -260,11 +272,13 @@ export async function getTotalCategoryProducts() {
   const totalCategories = uniqueCategories.length;
 
   if (error) {
-    console.error("Error fetching total category products: ", error.message);
+    console.error(
+      "Error al obtener el total de categorías de productos:",
+      error.message
+    );
     return null;
-  } else {
-    return { totalCategories };
   }
+  return { totalCategories };
 }
 
 export async function getTotalLowStockProducts() {
@@ -280,12 +294,11 @@ export async function getTotalLowStockProducts() {
     .eq("amount_stock", 0);
 
   if (errorLow || errorNo) {
-    console.error("Error fetching stock products: ", errorLow?.message);
-    console.error("Error fetching stock products: ", errorNo?.message);
+    console.error("Error al obtener productos con stock bajo:", errorLow?.message);
+    console.error("Error al obtener productos sin stock:", errorNo?.message);
     return null;
-  } else {
-    return { lowStockCount, noStockCount };
   }
+  return { lowStockCount, noStockCount };
 }
 
 export async function getTotalInventoryValue() {
@@ -295,7 +308,10 @@ export async function getTotalInventoryValue() {
     .select("buy_price, amount_stock");
 
   if (error) {
-    console.error("Error fetching inventory value data: ", error.message);
+    console.error(
+      "Error al obtener el valor total del inventario:",
+      error.message
+    );
     return null;
   }
 
@@ -309,10 +325,10 @@ export async function getTotalInventoryValue() {
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
-  const numericId = parseInt(id, 10);
+  const numericId = Number.parseInt(id, 10);
 
-  if (isNaN(numericId)) {
-    console.error("Invalid product ID:", id);
+  if (Number.isNaN(numericId)) {
+    console.error("ID de producto inválido:", id);
     return null;
   }
 
@@ -338,7 +354,7 @@ export async function getProductById(id: string): Promise<Product | null> {
   }
 
   if (error) {
-    console.error("Error fetching product:", error.message);
+    console.error("Error al obtener producto:", error.message);
     return null;
   }
 
@@ -359,7 +375,10 @@ export async function getProductStockStats(productId: number) {
     .eq("product_id", productId);
 
   if (error) {
-    console.error("Error fetching product stock stats:", error.message);
+    console.error(
+      "Error al obtener estadísticas de stock del producto:",
+      error.message
+    );
     return { pendingStock: 0, shippedStock: 0 };
   }
 
@@ -434,7 +453,7 @@ export async function getAllProductsForSelect() {
     .order("product_name");
 
   if (error) {
-    console.error("Error fetching all products:", error.message);
+    console.error("Error al obtener todos los productos:", error.message);
     return [];
   }
 
