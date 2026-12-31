@@ -41,7 +41,7 @@ export default function MobileSidebar({
           <div className="flex flex-col flex-grow">
             <div className="flex items-center justify-between pb-4">
               <Image
-                src="/logo-BM.svg"
+                src="/logo-BM.jpeg"
                 width={120}
                 height={120}
                 alt="Logo-BM"
