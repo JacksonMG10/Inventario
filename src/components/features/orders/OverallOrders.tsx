@@ -17,27 +17,27 @@ export default function OverallOrders({
 }: OverallOrdersProps) {
   return (
     <div className="bg-white shadow-md p-4 rounded-md">
-      <h1 className="sm:text-lg tracking-wide pb-2">Overall Orders</h1>
+      <h1 className="sm:text-lg tracking-wide pb-2">Resumen de órdenes</h1>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 mt-3">
         <StatCard
-          title="Value Pending"
+          title="Valor pendiente"
           titleColor="text-yellow-700"
           value={formatCurrencyShort(pendingValue)}
-          description="Total cost of pending orders"
+          description="Costo total de órdenes pendientes"
         />
         <StatCard
-          title="Completed (30d)"
+          title="Completadas (30d)"
           titleColor="text-green-600"
           value={completed30dCount}
-          description="Orders received this month"
+          description="Órdenes recibidas este mes"
         />
         <StatCardDouble
-          title="Actionable Orders"
+          title="Órdenes en proceso"
           titleColor="text-red-400"
           valueA={pendingCount}
-          descriptionA="Pending"
+          descriptionA="Pendientes"
           valueB={shippedCount}
-          descriptionB="Shipped"
+          descriptionB="Enviadas"
         />
       </div>
     </div>
