@@ -20,10 +20,10 @@ export default function OrderItemsModal({
     <Modal
       isOpen={!!order}
       onClose={onClose}
-      title={`Items for Order #${order.id}`}
+      title={`Productos de la orden #${order.id}`}
       footer={
         <Button type="button" variant="secondary" onClick={onClose}>
-          Close
+          Cerrar
         </Button>
       }
     >
@@ -31,14 +31,14 @@ export default function OrderItemsModal({
         {order.items.map((item, index) => (
           <li key={index} className="border-b pb-3">
             <div className="flex justify-between font-medium">
-              <span>{item.product?.product_name ?? "Product not found"}</span>
-              <span className="text-gray-600">Qty: {item.quantity}</span>
+              <span>{item.product?.product_name ?? "Producto no encontrado"}</span>
+              <span className="text-gray-600">Cant.: {item.quantity}</span>
             </div>
             <div className="text-sm text-gray-500">
               {item.product?.product_type} ({item.product?.product_category})
             </div>
             <div className="text-sm text-gray-500">
-              Cost: {formatCurrency(item.cost_per_item)}
+              Costo: {formatCurrency(item.cost_per_item)}
             </div>
           </li>
         ))}
