@@ -30,7 +30,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
         setUser(userData);
         setAlerts(notificationData);
       } catch (error) {
-        console.error("Failed to fetch topbar data:", error);
+        console.error("Error al cargar datos de la barra superior:", error);
       } finally {
         setLoading(false);
       }
@@ -44,7 +44,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
       <button
         onClick={onMenuClick}
         className="md:hidden p-2 -ml-2"
-        aria-label="Open menu"
+        aria-label="Abrir menú"
       >
         <HamburgerIcon className="w-6 h-6" />
       </button>
