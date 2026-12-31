@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link"; // 1. ⭐️ Impor Link
+import Link from "next/link";
 import Modal from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { LowStockProduct } from "@/lib/types";
@@ -19,12 +19,12 @@ export default function LowStockList({
     <>
       <div className="bg-white shadow-md p-6 rounded-xl w-full md:w-1/3">
         <div className="flex flex-row justify-between items-center mb-4">
-          <h1 className="text-lg">Low Quantity Stock</h1>
+          <h1 className="text-lg">Productos con stock bajo</h1>
           <button
             onClick={() => setShowModal(true)}
             className="text-blue-600 text-sm hover:underline cursor-pointer"
           >
-            See All
+            Ver todos
           </button>
         </div>
 
@@ -49,7 +49,7 @@ export default function LowStockList({
                     {product.name}
                   </h2>
                   <p className="text-gray-500 text-xs">
-                    Remaining:{" "}
+                    Restantes:{" "}
                     <span className="font-medium text-gray-800">
                       {product.remainingStock}
                     </span>
@@ -58,11 +58,11 @@ export default function LowStockList({
               </div>
               {product.remainingStock === 0 ? (
                 <span className="rounded-full bg-red-100 px-2 py-1 text-xs text-red-600 font-medium">
-                  Sold
+                  Agotado
                 </span>
               ) : (
                 <span className="rounded-full bg-yellow-100 px-2 py-1 text-xs text-yellow-700 font-medium">
-                  Low
+                  Bajo
                 </span>
               )}
             </Link>
@@ -70,7 +70,7 @@ export default function LowStockList({
 
           {widgetProducts.length === 0 && (
             <p className="text-gray-400 text-center text-sm py-4">
-              Safe stock levels.
+              Niveles de stock saludables.
             </p>
           )}
         </div>
@@ -79,14 +79,14 @@ export default function LowStockList({
       <Modal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
-        title="Low Stock Items (< 10)"
+        title="Productos con stock bajo (< 10)"
         footer={
           <Button
             type="button"
             variant="secondary"
             onClick={() => setShowModal(false)}
           >
-            Close
+            Cerrar
           </Button>
         }
       >
@@ -122,11 +122,11 @@ export default function LowStockList({
               <div className="text-right">
                 {product.remainingStock === 0 ? (
                   <span className="text-xs font-bold text-red-600 bg-red-100 px-2 py-1 rounded-full">
-                    Out of Stock
+                    Agotado
                   </span>
                 ) : (
                   <span className="text-xs font-bold text-yellow-700 bg-yellow-100 px-2 py-1 rounded-full">
-                    Low Stock
+                    Stock bajo
                   </span>
                 )}
               </div>
@@ -135,7 +135,7 @@ export default function LowStockList({
 
           {products.length === 0 && (
             <p className="text-center text-gray-500 py-8">
-              No items are currently low on stock.
+              No hay productos con stock bajo en este momento.
             </p>
           )}
         </div>
