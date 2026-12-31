@@ -8,7 +8,7 @@ export function AuthHeader({ title, subtitle }: AuthHeaderProps) {
   return (
     <>
       <Image
-        src="/logo-BM.svg"
+        src="/logo-BM.jpeg"
         width={60}
         height={30}
         alt="Logo BM"
