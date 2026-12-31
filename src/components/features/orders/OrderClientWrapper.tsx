@@ -9,7 +9,7 @@ import { ProductOption, SupplierOption } from "@/lib/types";
 import { ORDER_STATUSES } from "@/lib/constants";
 
 const filterOptions: DropdownOption[] = [
-  { label: "All", value: "All" },
+  { label: "Todas", value: "All" },
   ...ORDER_STATUSES,
 ];
 
@@ -29,7 +29,7 @@ export default function OrderClientWrapper({
   return (
     <div className="bg-white shadow-md p-4 rounded-md">
       <div className="flex flex-row justify-between items-center">
-        <h1 className="sm:text-lg tracking-wide">Orders</h1>
+        <h1 className="sm:text-lg tracking-wide">Órdenes</h1>
         <div className="flex flex-row gap-4 tracking-wide">
           <AddOrder
             products={products}
@@ -37,7 +37,7 @@ export default function OrderClientWrapper({
             onOrderChange={triggerRefresh}
           />
           <FilterDropdown
-            label="Filters"
+            label="Filtros"
             icon={<FilterIcon className="w-4 h-4 text-gray-600" />}
             options={filterOptions}
             onSelectFilter={setSelectedFilter}
