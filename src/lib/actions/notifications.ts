@@ -16,13 +16,13 @@ export async function getLowStockNotifications() {
       .limit(20);
 
     if (error) {
-      console.error("Error fetching notifications:", error);
+      console.error("Error al obtener notificaciones:", error);
       return [];
     }
 
-    return data as StockAlert[];
+    return (data ?? []) as StockAlert[];
   } catch (error) {
-    console.error("Unexpected error in getLowStockNotifications:", error);
+    console.error("Error inesperado en getLowStockNotifications:", error);
     return [];
   }
 }
