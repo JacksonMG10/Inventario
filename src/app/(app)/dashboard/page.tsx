@@ -12,7 +12,7 @@ export default async function DashboardPage({
   const dashboardData = await getDashboardStats(period);
 
   if (!dashboardData) {
-    return <div className="p-8">Loading dashboard data...</div>;
+    return <div className="p-8">Cargando datos del panel...</div>;
   }
 
   const safeData = {
