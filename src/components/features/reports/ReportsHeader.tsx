@@ -6,10 +6,10 @@ export default function ReportsHeader() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            Financial Reports
+            Reportes financieros
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Overview of your financial performance
+            Resumen de tu desempeño financiero
           </p>
         </div>
         <div className="w-full md:w-auto">
