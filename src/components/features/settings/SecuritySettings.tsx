@@ -28,7 +28,7 @@ export function SecuritySettings() {
       className="flex flex-col gap-5 animate-in fade-in duration-300"
     >
       <div className="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-md mb-2 border border-yellow-200">
-        Secure your account by using a strong password.
+        Protege tu cuenta usando una contraseña segura.
       </div>
 
       {!state?.success && state?.message && (
@@ -43,13 +43,25 @@ export function SecuritySettings() {
         </div>
       )}
 
-      <PasswordInput label="Current Password" name="current_password" placeholder="Enter your current password" />
-      <PasswordInput label="New Password" name="new_password" placeholder="Enter your new password" />
-      <PasswordInput label="Confirm Password" name="confirm_password" placeholder="Enter your confirm password" />
+      <PasswordInput
+        label="Contraseña actual"
+        name="current_password"
+        placeholder="Ingresa tu contraseña actual"
+      />
+      <PasswordInput
+        label="Nueva contraseña"
+        name="new_password"
+        placeholder="Ingresa tu nueva contraseña"
+      />
+      <PasswordInput
+        label="Confirmar contraseña"
+        name="confirm_password"
+        placeholder="Confirma tu nueva contraseña"
+      />
 
       <div className="flex justify-end pt-4">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Updating..." : "Update Password"}
+          {isPending ? "Actualizando..." : "Actualizar contraseña"}
         </Button>
       </div>
     </form>
