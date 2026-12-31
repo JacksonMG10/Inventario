@@ -31,7 +31,7 @@ export default function ProductPurchaseTab({
 
   useEffect(() => {
     if (state.success) {
-      alert("Purchase Order created successfully!");
+      alert("¡Orden de compra creada con éxito!");
       formRef.current?.reset();
       setQuantity("1");
       setCost(String(product.buy_price));
@@ -52,10 +52,11 @@ export default function ProductPurchaseTab({
   if (!product.supplier) {
     return (
       <div className="p-6 bg-yellow-50 text-yellow-800 rounded-lg border border-yellow-200">
-        <h3 className="font-bold">Missing Supplier</h3>
+        <h3 className="font-bold">Proveedor faltante</h3>
         <p className="text-sm mt-1">
-          This product is not linked to any supplier. Please edit the product
-          details to assign a supplier before creating a purchase order.
+          Este producto no está vinculado a ningún proveedor. Edita los detalles
+          del producto para asignar un proveedor antes de crear una orden de
+          compra.
         </p>
       </div>
     );
@@ -64,9 +65,11 @@ export default function ProductPurchaseTab({
   return (
     <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
       <div className="mb-6 border-b pb-4">
-        <h2 className="text-lg font-bold text-gray-900">Restock Product</h2>
+        <h2 className="text-lg font-bold text-gray-900">
+          Reabastecer producto
+        </h2>
         <p className="text-sm text-gray-500">
-          Create a new purchase order specifically for{" "}
+          Crea una nueva orden de compra específicamente para{" "}
           <span className="font-semibold text-gray-900">
             {product.product_name}
           </span>
@@ -80,7 +83,7 @@ export default function ProductPurchaseTab({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-700">
-              Supplier
+              Proveedor
             </label>
             <div className="p-2.5 bg-gray-100 border border-gray-300 rounded-md text-gray-600 text-sm">
               {product.supplier.supplier_name}
@@ -89,7 +92,7 @@ export default function ProductPurchaseTab({
 
           <div className="flex flex-col gap-1">
             <label className="text-sm font-medium text-gray-700">
-              Total Estimated Cost
+              Costo estimado total
             </label>
             <div className="p-2.5 bg-blue-50 border border-blue-100 rounded-md text-blue-700 font-bold text-sm">
               {formatCurrency(
@@ -101,7 +104,7 @@ export default function ProductPurchaseTab({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <LabeledInput
-            label="Expected Delivery Date"
+            label="Fecha estimada de entrega"
             id="expected_delivery_date"
             name="expected_delivery_date"
             type="date"
@@ -111,7 +114,7 @@ export default function ProductPurchaseTab({
           />
 
           <LabeledSelect
-            label="Order Status"
+            label="Estado de la orden"
             id="status"
             name="status"
             value={status}
@@ -128,11 +131,11 @@ export default function ProductPurchaseTab({
 
         <div className="p-4 bg-gray-50 rounded-md border border-gray-200">
           <h3 className="font-medium text-gray-900 mb-4 text-sm uppercase tracking-wide">
-            Item Configuration
+            Configuración del producto
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <LabeledInput
-              label="Quantity to Order"
+              label="Cantidad a pedir"
               id="quantity"
               type="number"
               min={1}
@@ -141,7 +144,7 @@ export default function ProductPurchaseTab({
               required
             />
             <LabeledInput
-              label="Cost per Item"
+              label="Costo por unidad"
               id="cost"
               type="number"
               min={0}
@@ -167,7 +170,7 @@ export default function ProductPurchaseTab({
 
         <div className="flex justify-end pt-2">
           <Button type="submit" disabled={isPending}>
-            {isPending ? "Processing..." : "Create Order"}
+            {isPending ? "Procesando..." : "Crear orden"}
           </Button>
         </div>
       </form>
