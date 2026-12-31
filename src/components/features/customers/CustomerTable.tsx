@@ -47,10 +47,10 @@ export default function CustomerTable({
         <table className="min-w-full bg-white text-left">
           <thead className="text-sm sm:text-base">
             <tr>
-              <th className="py-2 px-4">Customer Name</th>
-              <th className="py-2 px-4">Address</th>
-              <th className="py-2 px-4">Contact Number</th>
-              <th className="py-2 px-4">Action</th>
+              <th className="py-2 px-4">Nombre del cliente</th>
+              <th className="py-2 px-4">Dirección</th>
+              <th className="py-2 px-4">Teléfono / Celular</th>
+              <th className="py-2 px-4">Acciones</th>
             </tr>
           </thead>
           <tbody className="text-sm sm:text-base border-t border-gray-300">
@@ -67,7 +67,7 @@ export default function CustomerTable({
                   colSpan={4}
                   className="py-8 text-center text-gray-500 italic"
                 >
-                  No customers found.
+                  No se encontraron clientes.
                 </td>
               </tr>
             )}
