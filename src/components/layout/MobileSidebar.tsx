@@ -49,7 +49,7 @@ export default function MobileSidebar({
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-2"
-                aria-label="Close menu"
+                aria-label="Cerrar menú"
               >
                 <CloseIcon className="w-6 h-6" />
               </button>
@@ -85,7 +85,7 @@ export default function MobileSidebar({
             <form action={logout}>
               <button className="cursor-pointer flex items-center gap-4 p-2 text-lg w-full text-gray-700 hover:text-blue-500">
                 <LogOutIcon className="w-6 h-6" />
-                Log Out
+                Cerrar sesión
               </button>
             </form>
           </div>
