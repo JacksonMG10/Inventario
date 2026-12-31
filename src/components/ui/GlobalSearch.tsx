@@ -49,7 +49,7 @@ export default function GlobalSearch() {
       const data = await globalSearch(term);
       setResults(data);
     } catch (error) {
-      console.error("Search error:", error);
+      console.error("Error de búsqueda:", error);
       setResults([]);
     } finally {
       setIsLoading(false);
@@ -95,7 +95,7 @@ export default function GlobalSearch() {
       <div className="relative">
         <input
           type="text"
-          placeholder="Search product, supplier, invoice..."
+          placeholder="Buscar producto, proveedor, factura..."
           className="w-full text-sm sm:text-base p-2 pl-10 border border-gray-400 outline-none rounded-md focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-all"
           value={query}
           onChange={onInputChange}
@@ -116,7 +116,7 @@ export default function GlobalSearch() {
         <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-xl z-[9999] max-h-80 overflow-y-auto">
           {isLoading && results.length === 0 && (
             <div className="p-4 text-center text-gray-500 text-sm">
-              Searching...
+              Buscando...
             </div>
           )}
 
@@ -146,7 +146,7 @@ export default function GlobalSearch() {
 
           {!isLoading && results.length === 0 && (
             <div className="p-4 text-center text-gray-500 text-sm">
-              No results found for &quot;{query}&quot;
+              No se encontraron resultados para &quot;{query}&quot;
             </div>
           )}
         </div>
