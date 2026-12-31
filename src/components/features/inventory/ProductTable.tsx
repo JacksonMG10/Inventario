@@ -49,14 +49,14 @@ export default function ProductTable({
           <thead className="text-sm sm:text-base">
             <tr>
               <th className="py-2 px-2 md:px-4 hidden md:table-cell">
-                Supplier
+                Proveedor
               </th>
-              <th className="py-2 px-2 md:px-4">Product</th>
-              <th className="py-2 px-2 md:px-4 hidden lg:table-cell">Type</th>
-              <th className="py-2 px-2 md:px-4 hidden lg:table-cell">Cost</th>
-              <th className="py-2 px-2 md:px-4 hidden md:table-cell">Price</th>
-              <th className="py-2 px-2 md:px-4">Qty</th>
-              <th className="py-2 px-2 md:px-4">Status</th>
+              <th className="py-2 px-2 md:px-4">Producto</th>
+              <th className="py-2 px-2 md:px-4 hidden lg:table-cell">Tipo</th>
+              <th className="py-2 px-2 md:px-4 hidden lg:table-cell">Costo</th>
+              <th className="py-2 px-2 md:px-4 hidden md:table-cell">Precio</th>
+              <th className="py-2 px-2 md:px-4">Stock</th>
+              <th className="py-2 px-2 md:px-4">Estado</th>
             </tr>
           </thead>
           <tbody className="text-sm sm:text-base border-t border-gray-300">
@@ -66,10 +66,10 @@ export default function ProductTable({
             {products.length === 0 && (
               <tr>
                 <td
-                  colSpan={4}
+                  colSpan={7}
                   className="py-8 text-center text-gray-500 italic"
                 >
-                  No products found.
+                  No se encontraron productos.
                 </td>
               </tr>
             )}
