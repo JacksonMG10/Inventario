@@ -81,12 +81,12 @@ export default function AddProduct({
         onClick={() => setShowForm(true)}
         className="flex items-center text-xs sm:text-base"
       >
-        Add Product
+        Agregar producto
       </Button>
       <Modal
         isOpen={showForm}
         onClose={handleDiscard}
-        title="New Product"
+        title="Nuevo producto"
         footer={
           <>
             <Button
@@ -95,7 +95,7 @@ export default function AddProduct({
               onClick={handleDiscard}
               className="text-xs sm:text-base"
             >
-              Discard
+              Cancelar
             </Button>
             <Button
               type="submit"
@@ -103,7 +103,7 @@ export default function AddProduct({
               disabled={isPending}
               className="text-xs sm:text-base"
             >
-              {isPending ? "Adding..." : "Add Product"}
+              {isPending ? "Guardando..." : "Agregar producto"}
             </Button>
           </>
         }
@@ -120,7 +120,7 @@ export default function AddProduct({
             onChange={handleFileChange}
           />
           <SearchableSelect
-            label="Supplier"
+            label="Proveedor"
             name="supplier_id"
             options={supplierOptions}
             onSelect={setSelectedSupplierId}
@@ -128,30 +128,30 @@ export default function AddProduct({
             required
           />
           <LabeledInput
-            label="Product Name"
+            label="Nombre del producto"
             id="name"
             name="product_name"
             type="text"
-            placeholder="e.g., Long Sleeve Shirt"
+            placeholder="Ej: Camisa manga larga"
             required
           />
           <LabeledInput
-            label="Product Type"
+            label="Tipo de producto"
             id="type"
             name="product_type"
             type="text"
-            placeholder="e.g., Men's Apparel"
+            placeholder="Ej: Ropa para hombre"
             required
           />
           <LabeledSelect
-            label="Product Category"
+            label="Categoría del producto"
             id="category"
             name="product_category"
             defaultValue=""
             required
           >
             <option value="" disabled>
-              Select product category
+              Selecciona una categoría
             </option>
             {PRODUCT_CATEGORIES.map((categories) => (
               <option key={categories.value} value={categories.value}>
@@ -160,29 +160,29 @@ export default function AddProduct({
             ))}
           </LabeledSelect>
           <LabeledInput
-            label="Qty"
+            label="Cantidad (Stock)"
             id="amountStock"
             name="amount_stock"
             type="number"
-            placeholder="e.g., 50"
+            placeholder="Ej: 50"
             min={0}
             required
           />
           <LabeledInput
-            label="Cost"
+            label="Precio de compra (Costo)"
             id="priceBuy"
             name="buy_price"
             type="number"
-            placeholder="e.g., 75000"
+            placeholder="Ej: 75000"
             min={0}
             required
           />
           <LabeledInput
-            label="Price"
+            label="Precio de venta"
             id="priceSell"
             name="sell_price"
             type="number"
-            placeholder="e.g., 149000"
+            placeholder="Ej: 149000"
             min={0}
             required
           />
