@@ -18,11 +18,11 @@ export default function LoginForm() {
         id="email"
         name="email"
         type="email"
-        label="Email"
-        placeholder="Enter your email"
+        label="Correo electrónico"
+        placeholder="Ingresa tu correo electrónico"
         required
       />
-      <PasswordInput name="password" placeholder="Enter your password" />
+      <PasswordInput name="password" placeholder="Ingresa tu contraseña" />
       <div className="flex flex-row justify-between gap-4">
         <label className="flex items-center gap-2 text-xs sm:text-base">
           <input
@@ -31,13 +31,13 @@ export default function LoginForm() {
             defaultChecked
             className="accent-blue-600"
           />
-          Remember for 30 days
+          Recordarme por 30 días
         </label>
         <Link
           href="/forgot-password"
           className="text-red-700 text-sm sm:text-base"
         >
-          Forgot Password
+          ¿Olvidaste tu contraseña?
         </Link>
       </div>
       {state.error && (
@@ -47,7 +47,7 @@ export default function LoginForm() {
       )}
 
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Signing In..." : "Sign In"}
+        {isPending ? "Iniciando sesión..." : "Iniciar sesión"}
       </Button>
     </form>
   );
