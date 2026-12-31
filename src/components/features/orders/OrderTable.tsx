@@ -59,17 +59,19 @@ export default function OrderTable({
           <table className="min-w-full bg-white text-left text-sm sm:text-base">
             <thead>
               <tr>
-                <th className="py-2 px-2 md:px-4 hidden md:table-cell">PO ID</th>
-                <th className="py-2 px-2 md:px-4">Supplier</th>
                 <th className="py-2 px-2 md:px-4 hidden md:table-cell">
-                  Total Cost
+                  ID Orden
                 </th>
-                <th className="py-2 px-2 md:px-4">Items</th>
+                <th className="py-2 px-2 md:px-4">Proveedor</th>
                 <th className="py-2 px-2 md:px-4 hidden md:table-cell">
-                  Expected
+                  Costo total
                 </th>
-                <th className="py-2 px-2 md:px-4">Status</th>
-                <th className="py-2 px-4">Actions</th>
+                <th className="py-2 px-2 md:px-4">Productos</th>
+                <th className="py-2 px-2 md:px-4 hidden md:table-cell">
+                  Entrega est.
+                </th>
+                <th className="py-2 px-2 md:px-4">Estado</th>
+                <th className="py-2 px-4">Acciones</th>
               </tr>
             </thead>
             <tbody className="border-t border-gray-300">
@@ -82,15 +84,15 @@ export default function OrderTable({
                 />
               ))}
               {orders.length === 0 && (
-              <tr>
-                <td
-                  colSpan={4}
-                  className="py-8 text-center text-gray-500 italic"
-                >
-                  No orders found.
-                </td>
-              </tr>
-            )}
+                <tr>
+                  <td
+                    colSpan={7}
+                    className="py-8 text-center text-gray-500 italic"
+                  >
+                    No se encontraron órdenes.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
