@@ -20,12 +20,12 @@ export default function BestSellingTable({
     <>
       <div className="bg-white shadow-md p-6 rounded-xl w-full md:w-2/3">
         <div className="flex flex-row justify-between items-center mb-4">
-          <h1 className="text-lg">Best Selling Product</h1>
+          <h1 className="text-lg">Productos más vendidos</h1>
           <button
             onClick={() => setShowModal(true)}
             className="text-blue-600 text-sm hover:underline cursor-pointer"
           >
-            See All
+            Ver todos
           </button>
         </div>
 
@@ -34,11 +34,15 @@ export default function BestSellingTable({
             <thead className="text-sm sm:text-base">
               <tr>
                 <th className="py-2 px-4 font-semibold text-gray-900">
-                  Product
+                  Producto
                 </th>
-                <th className="py-2 px-4 font-semibold text-gray-900">Sold</th>
+                <th className="py-2 px-4 font-semibold text-gray-900">
+                  Vendidos
+                </th>
                 <th className="py-2 px-4 font-semibold text-gray-900">Stock</th>
-                <th className="py-2 px-4 font-semibold text-gray-900">Price</th>
+                <th className="py-2 px-4 font-semibold text-gray-900">
+                  Precio
+                </th>
               </tr>
             </thead>
             <tbody className="text-sm sm:text-base border-t border-gray-300">
@@ -69,7 +73,7 @@ export default function BestSellingTable({
                     colSpan={4}
                     className="py-6 text-center text-gray-500 italic"
                   >
-                    No sales data available yet.
+                    Aún no hay datos de ventas disponibles.
                   </td>
                 </tr>
               )}
@@ -81,14 +85,14 @@ export default function BestSellingTable({
       <Modal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
-        title="All Best Selling Products"
+        title="Todos los productos más vendidos"
         footer={
           <Button
             type="button"
             variant="secondary"
             onClick={() => setShowModal(false)}
           >
-            Close
+            Cerrar
           </Button>
         }
       >
@@ -97,11 +101,15 @@ export default function BestSellingTable({
             <thead className="text-sm sm:text-base sticky top-0 bg-white shadow-sm">
               <tr>
                 <th className="py-2 px-4 font-semibold text-gray-900">
-                  Product
+                  Producto
                 </th>
-                <th className="py-2 px-4 font-semibold text-gray-900">Sold</th>
+                <th className="py-2 px-4 font-semibold text-gray-900">
+                  Vendidos
+                </th>
                 <th className="py-2 px-4 font-semibold text-gray-900">Stock</th>
-                <th className="py-2 px-4 font-semibold text-gray-900">Price</th>
+                <th className="py-2 px-4 font-semibold text-gray-900">
+                  Precio
+                </th>
               </tr>
             </thead>
             <tbody className="text-sm sm:text-base border-t border-gray-300">
