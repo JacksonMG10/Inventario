@@ -47,11 +47,11 @@ export default function SupplierTable({
         <table className="min-w-full bg-white text-left">
           <thead className="text-sm sm:text-base">
             <tr>
-              <th className="py-2 px-4">Supplier Name</th>
-              <th className="py-2 px-4">Address</th>
-              <th className="py-2 px-4">Contact Number</th>
-              <th className="py-2 px-4">Purchase Link</th>
-              <th className="py-2 px-4">Action</th>
+              <th className="py-2 px-4">Proveedor</th>
+              <th className="py-2 px-4">Dirección</th>
+              <th className="py-2 px-4">Teléfono</th>
+              <th className="py-2 px-4">Enlace de compra</th>
+              <th className="py-2 px-4">Acciones</th>
             </tr>
           </thead>
           <tbody className="text-sm sm:text-base border-t border-gray-300">
@@ -65,10 +65,10 @@ export default function SupplierTable({
             {suppliers.length === 0 && (
               <tr>
                 <td
-                  colSpan={4}
+                  colSpan={5}
                   className="py-8 text-center text-gray-500 italic"
                 >
-                  No suppliers found.
+                  No se encontraron proveedores.
                 </td>
               </tr>
             )}
