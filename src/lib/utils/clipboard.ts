@@ -1,27 +1,34 @@
 "use client";
 
 export async function copyToClipboard(text: string): Promise<boolean> {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return false;
+  }
+
+  if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
     } catch (err) {
-      console.error("Failed to copy with modern API:", err);
+      console.error("Error al copiar con la API moderna del portapapeles:", err);
     }
   }
 
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  document.body.appendChild(textArea);
+
   try {
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "absolute";
-    textArea.style.left = "-9999px";
-    document.body.appendChild(textArea);
     textArea.select();
-    document.execCommand("copy");
-    document.body.removeChild(textArea);
-    return true;
+    textArea.setSelectionRange(0, text.length);
+    return document.execCommand("copy");
   } catch (err) {
-    console.error("Failed to copy with legacy fallback:", err);
+    console.error("Error al copiar con el fallback del portapapeles:", err);
     return false;
+  } finally {
+    document.body.removeChild(textArea);
   }
 }
